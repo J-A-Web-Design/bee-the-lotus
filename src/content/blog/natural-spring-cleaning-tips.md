@@ -1,5 +1,6 @@
 ---
 title: "Natural Spring Cleaning Tips for North Carolina Homes"
+seoTitle: "Natural Spring Cleaning Tips | Natural Cleaning Crew"
 description: "Get your home ready for the season with these natural, non-toxic spring cleaning tips, including how to deal with North Carolina's heavy pollen."
 author: "Natural Cleaning Crew"
 date: 2026-02-01

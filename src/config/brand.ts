@@ -18,7 +18,6 @@ export const brand = {
   tagline: "Professional Cleaning With a Natural Touch",
   description:
     "Natural cleaning services that create healthier, fresher spaces for your home and family.",
-  url: "https://natural-cleaning-crew.vercel.app",
   locale: "en_US",
 
   // ── SEO ────────────────────────────────────────────────────────────────────
@@ -26,7 +25,7 @@ export const brand = {
   seo: {
     keyword: "North Carolina Natural Cleaning",
     description:
-      "North Carolina natural cleaning by Natural Cleaning Crew — non-toxic, eco-friendly house cleaning in Raleigh, Cary, Apex, Holly Springs, Fuquay-Varina & nearby.",
+      "Non-toxic house cleaning in Raleigh, Cary, Apex, Holly Springs, Fuquay-Varina and nearby NC towns from Natural Cleaning Crew.",
     keywords: [
       "North Carolina natural cleaning",
       "natural cleaning North Carolina",
@@ -43,7 +42,7 @@ export const brand = {
       "natural cleaning Angier NC",
       "natural cleaning Lillington NC",
     ],
-    imageAlt: "Natural Cleaning Crew — North Carolina natural cleaning services",
+    imageAlt: "Natural Cleaning Crew: natural house cleaning in North Carolina",
     region: "US-NC",
     placename: "Raleigh, North Carolina",
   },

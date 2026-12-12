@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import { brand } from '../config/brand';
+import { siteUrl } from '../lib/schema';
 import { client } from '../data/client';
 
 const lastUpdated = 'August 25, 2026';
@@ -25,7 +26,7 @@ const lastUpdated = 'August 25, 2026';
         <p>
           {brand.name} ("we," "us," or "our") respects your privacy. This
           Privacy Policy explains what information we collect through
-          <a href={brand.url}>{brand.url.replace('https://', '')}</a> (the "Site"),
+          <a href={siteUrl('/')}>{new URL(siteUrl('/')).host}</a> (the "Site"),
           how we use it, and the choices you have.
         </p>
 
@@ -33,12 +34,12 @@ const lastUpdated = 'August 25, 2026';
         <p>We collect information you provide directly to us, including:</p>
         <ul>
           <li>
-            <strong>Contact form submissions</strong> — name, email address,
+            <strong>Contact form submissions:</strong> name, email address,
             phone number, and any message you send us when requesting a quote
             or getting in touch.
           </li>
           <li>
-            <strong>Communications</strong> — records of emails, calls, or
+            <strong>Communications:</strong> records of emails, calls, or
             texts you send us, kept to respond to your request and provide
             service.
           </li>

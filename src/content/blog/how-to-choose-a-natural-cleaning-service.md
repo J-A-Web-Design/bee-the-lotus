@@ -1,6 +1,7 @@
 ---
 title: "How to Choose a Natural Cleaning Service"
-description: "What to ask before hiring a natural cleaning service in North Carolina — from the products they use to how they handle your home, kids, and pets."
+seoTitle: "How to Choose a Natural Cleaner | Natural Cleaning Crew"
+description: "What to ask before hiring a natural cleaning service in North Carolina, from the products they use to how they handle your home, kids, and pets."
 author: "Natural Cleaning Crew"
 date: 2026-03-01
 tags: ["guides", "natural cleaning"]

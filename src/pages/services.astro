@@ -4,7 +4,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import CTA from '../components/CTA.astro';
+import { Image } from 'astro:assets';
 import { brand } from '../config/brand';
+import { client } from '../data/client';
 import { reader } from '../lib/keystatic';
 
 const servicesPage = await reader.singletons.servicesPage.read();
@@ -20,8 +22,10 @@ const services = [...serviceEntries]
 ---
 
 <BaseLayout
-  title="Natural Cleaning Services in North Carolina"
-  description={`Explore North Carolina natural cleaning services from ${brand.name}: dusting, disinfecting, vacuuming, and mopping with safe, non-toxic products in Raleigh, NC.`}
+  title={`Cleaning Services in NC | ${brand.name}`}
+  description={`Dusting, disinfecting, vacuuming and mopping with non-toxic products. Natural cleaning from ${brand.name} in Raleigh, NC.`}
+  image="https://ik.imagekit.io/boxhuwbys/dusting-natural-cleaning-crew.jpg"
+  imageAlt="Dusting: natural cleaning service in North Carolina"
 >
   <Header slot="header" />
 
@@ -49,11 +53,15 @@ const services = [...serviceEntries]
             "h-full",
             index % 2 !== 0 && "md:order-2"
           ]}>
-            <img
+            <Image
               src={service.image}
-              alt={`${service.title} — natural cleaning service in North Carolina`}
+              alt={`${service.title}: natural cleaning service in North Carolina`}
+              inferSize
+              widths={[400, 600, 760]}
+              sizes="(min-width: 1280px) 616px, (min-width: 768px) 50vw, 100vw"
               class="h-full w-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -101,6 +109,22 @@ const services = [...serviceEntries]
       </div>
 
   </div>
+
+    <!-- Areas we serve -->
+    <div class="mt-8 rounded-xl border border-border bg-background p-8 shadow-sm">
+      <h2 class="font-heading text-h3 font-bold text-text text-center">Areas We Serve</h2>
+      <p class="mt-2 text-center text-text-muted">We clean homes in these North Carolina towns:</p>
+      <ul class="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3" role="list">
+        {client.serviceAreas.map((town) => (
+          <li class="flex items-center gap-2 text-text-muted">
+            <svg class="size-4 shrink-0 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+            </svg>
+            {town}, {client.address.state}
+          </li>
+        ))}
+      </ul>
+    </div>
 
     </div>
   </section>

@@ -19,7 +19,7 @@ const reviews = reviewEntries.map(({ entry }) => ({
 ---
 
 <BaseLayout
-  title="North Carolina Natural Cleaning Reviews"
+  title={`Customer Reviews | ${brand.name}`}
   description={`Read reviews from ${brand.name} customers and see why Raleigh homeowners trust us for North Carolina natural cleaning with non-toxic products.`}
   schema={localBusinessSchema({
     aggregateRating: {
@@ -39,14 +39,14 @@ const reviews = reviewEntries.map(({ entry }) => ({
       <div class="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
         <h2 class="font-heading text-h2 font-bold uppercase text-text">What people are saying</h2>
         <p class="mt-3 text-text-muted leading-relaxed">
-          Don't take our word for it — hear from the homeowners we've helped.
+          Don't take our word for it. Hear from the homeowners we've helped.
         </p>
       </div>
 
       <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map(({ quote, name, location, rating = 5 }) => (
           <div class="flex h-full flex-col rounded-lg border border-border bg-background p-6 shadow-sm">
-            <div class="mb-4 flex gap-0.5" aria-label={`Rated ${rating} out of 5 stars`}>
+            <div class="mb-4 flex gap-0.5" role="img" aria-label={`Rated ${rating} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <svg
                   class:list={['size-5', i < rating ? 'text-accent' : 'text-border']}

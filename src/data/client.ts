@@ -25,13 +25,12 @@ export const client = {
     mapLink: 'https://www.google.com/maps/search/?api=1&query=Raleigh%2C+NC',
   },
   /** Cities served — used in SEO metadata / JSON-LD (no storefront address). */
-  serviceAreas: ['Raleigh', 'Angier', 'Fuquay-Varina', 'Cary', 'Apex', 'Lillington', 'Holly Springs'],
+  serviceAreas: ['Raleigh', 'Cary', 'Apex', 'Holly Springs', 'Fuquay-Varina', 'Angier', 'Lillington'],
   socials: {
     facebook: 'https://www.facebook.com/p/The-Natural-Cleaning-Crew-LLC-61560201158647/',
     instagram: 'https://www.instagram.com/',
     google: 'https://www.google.com/maps',
   },
-  domain: 'https://natural-cleaning-crew.vercel.app',
 } as const;
 
 export type Client = typeof client;

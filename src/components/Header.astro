@@ -25,7 +25,7 @@ const currentPath = Astro.url.pathname;
       href="/"
       class="font-heading text-xl font-bold uppercase tracking-wide text-primary transition-opacity hover:opacity-80"
     >
-      <img src={logo.src} alt="Natural Cleaning Crew logo" class="h-16 w-auto" />
+      <img src={logo.src} width={logo.width} height={logo.height} alt="Natural Cleaning Crew logo" class="h-16 w-auto" />
     </a>
 
     <!-- Desktop nav -->
@@ -202,6 +202,16 @@ const currentPath = Astro.url.pathname;
     setMenuOpen(false);
     syncActiveLinks();
   }
+
+  // Escape closes the drawer and returns focus to the toggle. Bound once on
+  // document and looks up current elements, so it survives client navigation.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const { btn } = els();
+    if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+    setMenuOpen(false);
+    btn.focus();
+  });
 
   document.addEventListener('astro:before-preparation', () => setMenuOpen(false));
   document.addEventListener('astro:page-load', bindHeader);

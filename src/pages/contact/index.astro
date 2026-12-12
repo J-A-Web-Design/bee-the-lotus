@@ -10,7 +10,7 @@ import { reader } from '../../lib/keystatic';
 const contact = await reader.singletons.contact.read();
 ---
 
-<BaseLayout title="Get a Quote for North Carolina Natural Cleaning" description={`Contact ${brand.name} for a quote on North Carolina natural cleaning. Call ${client.phoneFormatted} for eco-friendly house cleaning in Raleigh, NC.`}>
+<BaseLayout title={`Get a Cleaning Quote in NC | ${brand.name}`} description={`Contact ${brand.name} for a quote on North Carolina natural cleaning. Call ${client.phoneFormatted} for eco-friendly house cleaning in Raleigh, NC.`}>
   <Header slot="header" />
 
   <Banner title="Contact Us" />
@@ -31,8 +31,9 @@ const contact = await reader.singletons.contact.read();
           method="POST"
           data-netlify="true"
           netlify-honeypot="bot-field"
-          action="/contact?submitted=true#contact-form"
+          action="/contact/success/"
           data-astro-reload
+          data-contact-form
           class="flex flex-col gap-5"
         >
           <input type="hidden" name="form-name" value="contact" />
@@ -83,6 +84,9 @@ const contact = await reader.singletons.contact.read();
             ></textarea>
           </label>
 
+          <!-- Filled from the template below when sending fails -->
+          <div id="contact-form-error" role="alert"></div>
+
           <button
             type="submit"
             class="mt-2 inline-flex min-h-[44px] cursor-pointer items-center justify-center self-start rounded-md bg-lime-700 px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -92,33 +96,92 @@ const contact = await reader.singletons.contact.read();
         </form>
         </div>
 
+        <!-- Source for the error message; copied into #contact-form-error -->
+        <div id="contact-error-template" hidden>
+          <div class="rounded-md border border-red-700 bg-red-50 p-4 text-sm text-red-900">
+            <p class="font-semibold">Sorry, your message could not be sent.</p>
+            <p class="mt-1">
+              Please try again, or reach us directly at
+              <a href={`tel:${client.phoneForTel}`} class="font-semibold underline">{client.phoneFormatted}</a>
+              or
+              <a href={`mailto:${client.email}`} class="font-semibold underline">{client.email}</a>.
+            </p>
+          </div>
+        </div>
+
+        <p id="contact-form-status" class="sr-only" role="status"></p>
+
         <div id="contact-form-success" class="hidden text-center sm:text-left">
           <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-accent/10 sm:mx-0">
             <svg class="size-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 class="font-heading text-h2 font-bold uppercase text-green-800">Message Received</h2>
+          <h2 id="contact-form-success-heading" tabindex="-1" class="font-heading text-h2 font-bold uppercase text-green-800 focus:outline-none">Message Received</h2>
           <p class="mt-4 text-text-muted leading-relaxed">
             Thank you for reaching out. We'll get back to you within one business day.
           </p>
         </div>
 
-        <script is:inline>
-          function revealContactSuccess() {
-            if (location.search.includes('submitted=true')) {
-              document.getElementById('contact-form-fields')?.classList.add('hidden');
-              document.getElementById('contact-form-success')?.classList.remove('hidden');
-              history.replaceState(null, '', location.pathname + location.hash);
-            }
+        <script>
+          // Netlify Forms over fetch: success is shown only when the POST
+          // actually succeeds. Without JS the form posts normally and lands on
+          // /contact/success/. Bound on every page load (ClientRouter).
+          function bindContactForm() {
+            const form = document.querySelector<HTMLFormElement>('form[data-contact-form]');
+            if (!form || form.dataset.bound === 'true') return;
+            form.dataset.bound = 'true';
+
+            const fields = document.getElementById('contact-form-fields');
+            const success = document.getElementById('contact-form-success');
+            const successHeading = document.getElementById('contact-form-success-heading');
+            const status = document.getElementById('contact-form-status');
+            const errorBox = document.getElementById('contact-form-error');
+            const errorTemplate = document.getElementById('contact-error-template');
+            const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+            const buttonLabel = button?.textContent?.trim() ?? 'Send Message';
+
+            form.addEventListener('submit', async (event) => {
+              event.preventDefault();
+              if (errorBox) errorBox.replaceChildren();
+              if (button) {
+                button.disabled = true;
+                button.textContent = 'Sending...';
+              }
+
+              try {
+                const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+                const response = await fetch('/', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                  body,
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                form.reset();
+                fields?.classList.add('hidden');
+                success?.classList.remove('hidden');
+                if (status) status.textContent = "Message sent. Thank you, we'll get back to you within one business day.";
+                successHeading?.focus();
+              } catch {
+                // Keep what the visitor typed; show how else to reach us.
+                if (errorBox && errorTemplate) errorBox.replaceChildren(...Array.from(errorTemplate.children, (el) => el.cloneNode(true)));
+              } finally {
+                if (button) {
+                  button.disabled = false;
+                  button.textContent = buttonLabel;
+                }
+              }
+            });
           }
-          revealContactSuccess();
-          document.addEventListener('astro:page-load', revealContactSuccess);
+
+          bindContactForm();
+          document.addEventListener('astro:page-load', bindContactForm);
         </script>
       </div>
 
       <!-- Contact info sidebar -->
-      <aside class="space-y-8 lg:col-span-2">
+      <div class="space-y-8 lg:col-span-2">
         <div>
           <h3 class="font-heading text-lg font-semibold text-text">Call Us</h3>
           <a href={`tel:${client.phoneForTel}`} class="mt-1 block text-primary-light font-medium transition-colors hover:text-primary">
@@ -153,7 +216,7 @@ const contact = await reader.singletons.contact.read();
             ))}
           </p>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 

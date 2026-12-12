@@ -38,26 +38,26 @@ export default config({
           },
         ),
 
-        aboutTopper: fields.text({ label: 'About preview — topper text' }),
-        aboutHeading: fields.text({ label: 'About preview — heading' }),
+        aboutTopper: fields.text({ label: 'About preview: topper text' }),
+        aboutHeading: fields.text({ label: 'About preview: heading' }),
         aboutBody: fields.array(
           fields.text({ label: 'Paragraph', multiline: true }),
           {
-            label: 'About preview — paragraphs',
+            label: 'About preview: paragraphs',
             itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph',
           },
         ),
         aboutBenefits: fields.array(
           fields.text({ label: 'Benefit' }),
           {
-            label: 'About preview — bullet points',
+            label: 'About preview: bullet points',
             itemLabel: (props) => props.value || 'Benefit',
           },
         ),
 
-        ctaTitle: fields.text({ label: 'Bottom call-to-action — title' }),
-        ctaDescription: fields.text({ label: 'Bottom call-to-action — description', multiline: true }),
-        ctaButtonText: fields.text({ label: 'Bottom call-to-action — button text' }),
+        ctaTitle: fields.text({ label: 'Bottom call-to-action: title' }),
+        ctaDescription: fields.text({ label: 'Bottom call-to-action: description', multiline: true }),
+        ctaButtonText: fields.text({ label: 'Bottom call-to-action: button text' }),
       },
     }),
 
@@ -66,16 +66,16 @@ export default config({
       path: 'src/content/about/',
       format: { data: 'json' },
       schema: {
-        introTopper: fields.text({ label: 'Intro — topper text' }),
-        introHeading: fields.text({ label: 'Intro — heading' }),
-        introBody: fields.text({ label: 'Intro — paragraph', multiline: true }),
+        introTopper: fields.text({ label: 'Intro: topper text' }),
+        introHeading: fields.text({ label: 'Intro: heading' }),
+        introBody: fields.text({ label: 'Intro: paragraph', multiline: true }),
 
-        storyTopper: fields.text({ label: 'Our story — topper text' }),
-        storyHeading: fields.text({ label: 'Our story — heading' }),
+        storyTopper: fields.text({ label: 'Our story: topper text' }),
+        storyHeading: fields.text({ label: 'Our story: heading' }),
         storyBody: fields.array(
           fields.text({ label: 'Paragraph', multiline: true }),
           {
-            label: 'Our story — paragraphs',
+            label: 'Our story: paragraphs',
             itemLabel: (props) => props.value.slice(0, 60) || 'Paragraph',
           },
         ),
@@ -90,12 +90,12 @@ export default config({
         heading: fields.text({ label: 'Intro heading' }),
         description: fields.text({ label: 'Intro description', multiline: true }),
 
-        uponRequestHeading: fields.text({ label: '"Upon request" — heading' }),
-        uponRequestDescription: fields.text({ label: '"Upon request" — description' }),
+        uponRequestHeading: fields.text({ label: '"Upon request": heading' }),
+        uponRequestDescription: fields.text({ label: '"Upon request": description' }),
         uponRequestItems: fields.array(
           fields.text({ label: 'Item' }),
           {
-            label: '"Upon request" — items',
+            label: '"Upon request": items',
             itemLabel: (props) => props.value || 'Item',
           },
         ),
@@ -115,7 +115,7 @@ export default config({
           }),
           {
             label: 'Business hours',
-            itemLabel: (props) => `${props.fields.label.value} — ${props.fields.time.value}`,
+            itemLabel: (props) => `${props.fields.label.value}: ${props.fields.time.value}`,
           },
         ),
       },

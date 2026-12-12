@@ -1,35 +1,43 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, fontProviders, passthroughImageService } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import robotsTxt from 'astro-robots-txt';
 import netlify from '@astrojs/netlify';
-import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
-import { brand } from './src/config/brand.ts';
 
-// The site deploys to both Netlify (where the contact form actually lives —
-// Netlify Forms only works on Netlify's own infrastructure) and Vercel.
-// Each platform's build sets its own env var, so pick the matching adapter
-// and canonical URL automatically instead of hardcoding one host.
+// Canonical address of the live site. Every absolute URL (canonical links,
+// Open Graph, sitemap, JSON-LD) is built from this, so moving to a custom
+// domain is a one-line change here. vercel.json's redirect target must match.
+const SITE_URL = 'https://naturalcleaningcrew.netlify.app';
+
+// Production runs on Netlify (Netlify Forms only works there). The old Vercel
+// project still builds from this repo, but vercel.json permanently redirects
+// every Vercel URL to SITE_URL. Vercel builds are therefore plain static output:
+// no adapter and no Keystatic admin, so Vercel applies vercel.json's redirects
+// (the Vercel adapter writes its own routing config and ignores them).
 const isVercel = !!process.env.VERCEL;
 
-const site = isVercel
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL}`
-  : (process.env.URL ?? brand.url);
-
 export default defineConfig({
-  site,
+  site: SITE_URL,
   output: 'static',
-  adapter: isVercel ? vercel({ imageService: true }) : netlify(),
+  ...(isVercel ? {} : { adapter: netlify() }),
    build: {
     inlineStylesheets: 'always',
   },
   image: {
     domains: ['ik.imagekit.io'],
+    // Netlify serves images through its Image CDN. Vercel builds only exist to
+    // redirect, so skip image processing there (no Sharp needed).
+    ...(isVercel ? { service: passthroughImageService() } : {}),
   },
-  integrations: [sitemap(), robotsTxt(), react(), keystatic()],
+  integrations: [
+    sitemap({ filter: (page) => !page.includes('/contact/success') }),
+    robotsTxt(),
+    react(),
+    ...(isVercel ? [] : [keystatic()]),
+  ],
 
   fonts: [
     {

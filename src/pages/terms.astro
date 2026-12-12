@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Banner from '../components/Banner.astro';
 import { brand } from '../config/brand';
+import { siteUrl } from '../lib/schema';
 import { client } from '../data/client';
 
 const lastUpdated = 'August 25, 2026';
@@ -24,7 +25,7 @@ const lastUpdated = 'August 25, 2026';
 
         <p>
           These Terms of Service ("Terms") govern your use of
-          <a href={brand.url}>{brand.url.replace('https://', '')}</a> (the "Site")
+          <a href={siteUrl('/')}>{new URL(siteUrl('/')).host}</a> (the "Site")
           and the cleaning services (the "Services") offered by {brand.name}.
           By using the Site or booking Services, you agree to these Terms.
         </p>
@@ -33,8 +34,8 @@ const lastUpdated = 'August 25, 2026';
         <p>
           You agree to use the Site only for lawful purposes and not to
           submit false or misleading information through our contact form.
-          Content on the Site — including text, images, and the {brand.name}
-          name and logo — belongs to {brand.name} and may not be copied or
+          Content on the Site, including text, images, and the {brand.name}
+          name and logo, belongs to {brand.name} and may not be copied or
           reused without permission.
         </p>
 

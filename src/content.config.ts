@@ -6,6 +6,8 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    /** Optional <title>/social title; the visible heading keeps `title`. */
+    seoTitle: z.string().optional(),
     description: z.string(),
     author: z.string().default('Team'),
     date: z.coerce.date(),
