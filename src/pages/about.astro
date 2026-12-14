@@ -12,17 +12,17 @@ const reasons = [
   ['You know what gets done', 'Every package has a room by room task list.'],
   ['Vacuum your way', 'We can bring a clean vacuum for $25, or you supply your own.'],
   ['[Insurance and guarantee]', '[Add only what she confirms]'],
-];
+].filter(([name]) => import.meta.env.DEV || !name.startsWith('['));
 ---
 
 <PageLayout
   title="About | BeeTheLotus"
   description="About BeeTheLotus, house cleaning in Edmonton with prices and task lists you can see before you book."
 >
-  <PageHero eyebrow="About BeeTheLotus" heading={business.tagline} intro="[One or two lines on who Kendra is and where she is based]" book />
+  <PageHero eyebrow="About BeeTheLotus" heading={business.tagline} intro={import.meta.env.DEV ? '[One or two lines on who Kendra is and where she is based]' : undefined} book />
   <section aria-labelledby="who-title" class="flex flex-col gap-3 px-6 py-8 lg:px-20 lg:py-16">
     <h2 id="who-title" class="heading">Who we clean for</h2>
-    <p class="text-lg">Cleaning tailored to your home, for homeowners, families, tenants, landlords and busy professionals.</p>
+    <p class="text-lg">BeeTheLotus tailors cleaning to your home. We clean for homeowners, families, tenants, landlords and busy professionals.</p>
     <p class="text-lg">Take a look at <a href="/services/" class="link">our house cleaning services</a> and <a href="/areas/" class="link">the areas we clean</a>.</p>
   </section>
   <MeetCleaner />

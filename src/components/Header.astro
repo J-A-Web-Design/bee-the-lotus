@@ -14,12 +14,12 @@ const links = [
 const logo = photo('logo');
 ---
 
-<header class="sticky top-0 z-30 flex items-center justify-between gap-3 bg-ink px-6 py-4 text-white transition-shadow duration-300 data-scrolled:shadow-[0_4px_14px_rgb(0_0_0/0.18)] lg:px-20" data-header>
+<header class="sticky top-0 z-30 flex items-center justify-between gap-3 bg-ink px-6 py-4 text-white shadow-[0_2px_8px_rgb(18_18_18/0.15)] lg:px-20 lg:py-3.5">
   <a href="/" class="flex items-center gap-2.5">
     {logo ? (
-      <Image src={logo.src} alt={logo.alt} width={Math.min(88, logo.src.width)} class="size-11 rounded-full object-cover max-[20rem]:hidden" />
+      <Image src={logo.src} alt={logo.alt} width={Math.min(112, logo.src.width)} class="size-11 rounded-full object-cover max-[20rem]:hidden lg:size-14" />
     ) : (
-      <span class="flex size-11 items-center justify-center rounded-full bg-cream text-[11px] text-ink max-[20rem]:hidden" aria-hidden="true">Logo</span>
+      <span class="flex size-11 items-center justify-center rounded-full bg-cream text-[11px] text-ink max-[20rem]:hidden lg:size-14" aria-hidden="true">Logo</span>
     )}
     <span class="font-display text-[1.375rem] leading-[1.12]">{business.name}</span>
   </a>
@@ -27,7 +27,7 @@ const logo = photo('logo');
     <ul class="flex items-center gap-8">
       {links.map((link) => (
         <li class="hidden lg:block">
-          <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="font-bold hover:underline">{link.label}</a>
+          <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="text-[17px] font-bold hover:text-honey aria-[current=page]:text-honey focus-visible:outline-honey">{link.label}</a>
         </li>
       ))}
       <li class="hidden md:block"><a href={BOOKING_URL} class="button bg-honey text-ink">Book now</a></li>
@@ -35,11 +35,3 @@ const logo = photo('logo');
   </nav>
   <MobileMenu />
 </header>
-
-<script>
-  // The header casts a shadow once the page has moved under it
-  const header = document.querySelector<HTMLElement>('[data-header]')!;
-  const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 0);
-  addEventListener('scroll', update, { passive: true });
-  update();
-</script>

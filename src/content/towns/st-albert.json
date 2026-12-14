@@ -1,0 +1,17 @@
+{
+  "name": "St. Albert",
+  "cityOption": "Surrounding area",
+  "heading": "A cleaner home in St. Albert",
+  "text": "BeeTheLotus is based in Edmonton and cleans homes in St. Albert, just northwest of the city. St. Albert sits on the Sturgeon River. We handle your floors and bathrooms, so you can keep your Saturday for the farmers' market in summer.",
+  "description": "BeeTheLotus, based in Edmonton, cleans homes in St. Albert. We handle floors and bathrooms so you can keep your Saturday for the market.",
+  "nearby": [
+    "edmonton",
+    "morinville",
+    "spruce-grove"
+  ],
+  "published": true,
+  "photo": {},
+  "cityPhoto": null,
+  "cityPhotoAlt": "",
+  "cityPhotoCredit": ""
+}

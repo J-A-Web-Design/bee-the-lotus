@@ -22,7 +22,7 @@ interface Props {
   <h2 id="how-title" class="heading">How booking works</h2>
   <ol class="grid gap-7 lg:grid-cols-3">
     {steps.map((step, i) => (
-      <li class:list={['flex gap-3.5 lg:flex-col', Astro.props.cards && 'card rounded-2xl bg-cream p-6']}>
+      <li class:list={['flex gap-3.5 lg:flex-col', Astro.props.cards && ['card rounded-2xl p-6', Astro.props.cream ? 'bg-white' : 'bg-cream']]}>
         <span class="flex size-11 flex-none items-center justify-center rounded-full bg-honey">
           <img src={step.icon} alt="" width="24" height="24" />
         </span>

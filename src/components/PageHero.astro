@@ -1,6 +1,8 @@
 ---
 import BeeDoodle from './BeeDoodle.astro';
 import Cta from './Cta.astro';
+import PhotoSlot from './PhotoSlot.astro';
+import type { Photo } from '../data/images';
 
 interface Props {
   eyebrow: string;
@@ -8,16 +10,29 @@ interface Props {
   intro?: string;
   book?: boolean;
   bee?: boolean;
+  // Sits to the right of the text, and above it on phones
+  photo?: Photo;
+  // Holds that space until there is a photo
+  photoLabel?: string;
 }
 
-const { eyebrow, heading, intro, book = false, bee = true } = Astro.props;
+const { eyebrow, heading, intro, book = false, bee = true, photo, photoLabel } = Astro.props;
+const split = Boolean(photo || photoLabel);
 ---
 
-<section aria-labelledby="page-title" class:list={['relative flex flex-col items-start bg-cream px-6 py-12 lg:px-20', book ? 'gap-5 lg:py-[5.5rem]' : 'gap-4 lg:py-20']}>
-  {bee && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
-  <h1 id="page-title" class="font-bold">{eyebrow}</h1>
-  <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
-  <p class="text-lg"><slot>{intro}</slot></p>
-  {book && <Cta variant="buttons" />}
-  <slot name="actions" />
+<section aria-labelledby="page-title" class:list={['relative flex flex-col bg-cream px-6 lg:px-20', split ? 'gap-6 pt-6 pb-12 lg:flex-row lg:items-center lg:gap-10' : 'py-12', book ? 'lg:py-[5.5rem]' : 'lg:py-20']}>
+  {bee && !split && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
+  <div class:list={['flex w-full min-w-0 flex-col items-start lg:flex-1', book ? 'gap-5' : 'gap-4']}>
+    <h1 id="page-title" class="font-bold">{eyebrow}</h1>
+    <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
+    {(intro || Astro.slots.has('default')) && <p class="text-lg"><slot>{intro}</slot></p>}
+    {book && <Cta variant="buttons" />}
+    <slot name="actions" />
+  </div>
+  {split && (
+    <Fragment>
+      {bee && <BeeDoodle class="top-1 left-[31%] hidden w-[9rem] xl:block" />}
+      <PhotoSlot label={photoLabel ?? eyebrow} photo={photo} eager class="h-[13.75rem] max-lg:order-first lg:h-[26.25rem] lg:w-[46.5%] lg:max-w-[32.5rem] lg:flex-none" />
+    </Fragment>
+  )}
 </section>

@@ -2,11 +2,15 @@
 // found elsewhere in the design. [Bracketed] answers still need the client.
 import { business, towns } from './site';
 
-const vacuum = 'We can bring a clean vacuum for $25, or you supply your own.';
-const notIncluded =
+export const vacuum = 'We can bring a clean vacuum for $25, or you supply your own.';
+export const notIncluded =
   'Chandeliers, fragile items, biohazards, infestation, paint removal, mold and mildew, exterior windows, heavy items, hard-to-reach areas and balconies.';
 
-const faq = (question: string, answer: string) => ({ question, answer });
+// Bracketed notes still waiting on the client show only while developing. Links, [like](/this/), stay.
+const faq = (question: string, answer: string) => ({
+  question,
+  answer: import.meta.env.DEV ? answer : answer.replace(/\[[^\]]+\](?!\()\s*/g, '').trim(),
+});
 
 export const homeFaqs = [
   faq('How do I book?', 'Choose your service and home size online, pay securely, then pick the date and time that suit you.'),

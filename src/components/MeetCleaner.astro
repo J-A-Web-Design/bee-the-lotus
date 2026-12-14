@@ -9,10 +9,10 @@ const meet = photo('meet');
   {meet ? (
     <Image src={meet.src} alt={meet.alt || 'Real photo of Kendra or her team at work'} widths={[400, 800, 1200].filter((width) => width <= meet.src.width)} sizes="(min-width: 64rem) 50vw, 100vw" class="h-auto w-full rounded-lg" />
   ) : (
-    <div class="rounded-lg bg-sand px-6 py-24 text-sm lg:py-[8.75rem]">[Real photo of Kendra or her team at work]</div>
+    <div class="rounded-lg bg-sand px-6 py-24 text-sm lg:py-[8.75rem]">{import.meta.env.DEV && '[Real photo of Kendra or her team at work]'}</div>
   )}
   <div class="flex flex-col gap-3">
     <h2 id="meet-title" class="heading">Meet the person behind BeeTheLotus</h2>
-    <p class="text-lg">[Who she is, how she started, and what she is particular about, in her own words]</p>
+    {import.meta.env.DEV && <p class="text-lg">[Who she is, how she started, and what she is particular about, in her own words]</p>}
   </div>
 </section>

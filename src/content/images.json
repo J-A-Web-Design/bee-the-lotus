@@ -9,7 +9,6 @@
   },
   "meet": {},
   "services": {},
-  "edmonton": {},
   "standard": {},
   "deep": {},
   "move": {},
@@ -57,22 +56,6 @@
       "src": "/src/assets/uploads/beforeAfter/bathroomSinkAfter/src.jpg",
       "alt": "Bathroom counter after cleaning, clear with toiletries organised"
     }
-  },
-  "towns": {
-    "edmonton": {},
-    "sherwoodPark": {},
-    "stAlbert": {},
-    "spruceGrove": {},
-    "stonyPlain": {},
-    "leduc": {},
-    "devon": {},
-    "beaumont": {},
-    "mornville": {},
-    "fortSaskatchewan": {},
-    "gibbons": {},
-    "ardrossan": {},
-    "calgary": {},
-    "airdrie": {}
   },
   "closing": {}
 }

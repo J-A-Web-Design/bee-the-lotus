@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { townPages } from '../data/site';
-import { photo } from '../data/images';
-import { slotKey } from '../data/imageSlots';
+import PhotoSlot from './PhotoSlot.astro';
+import { townByName } from '../data/towns';
 
 interface Props {
   names: string[];
@@ -14,21 +13,22 @@ const { names, tall = false } = Astro.props;
 
 <ul class="grid gap-4 lg:grid-cols-3 lg:gap-6">
   {names.map((name) => {
-    const href = townPages[name];
+    const town = townByName(name);
+    const href = town?.href;
     const Card = href ? 'a' : 'div';
-    const picture = photo('towns', slotKey(name));
-    const height = ['h-40', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]'];
+    const picture = town?.cityPhoto;
     return (
       <li class="flex">
         <Card href={href} class:list={[href && 'card-link', 'card flex w-full flex-col overflow-hidden rounded-[1.25rem] bg-cream']}>
           {picture ? (
-            <Image src={picture.src} alt={picture.alt || `Photo of ${name}`} widths={[400, 800].filter((width) => width <= picture.src.width)} sizes="(min-width: 64rem) 33vw, 100vw" class:list={['w-full object-cover', height]} />
+            <Image src={picture} alt={town.cityPhotoAlt || name} widths={[400, 800].filter((width) => width < picture.width).concat(Math.min(1200, picture.width))} sizes="(min-width: 64rem) 33vw, 100vw" loading="lazy" class:list={['h-40 w-full object-cover object-[50%_75%]', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]']} />
           ) : (
-            <span class:list={['flex items-center justify-center bg-sand text-sm font-bold', height]} aria-hidden="true">[Photo of {name}]</span>
+            <PhotoSlot label={`Photo of ${name}`} class={`h-40 !rounded-none ${tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]'}`} />
           )}
           <div class="flex flex-col gap-1.5 px-5 py-[1.125rem]">
             <h3 class="subheading">{name}</h3>
             <p class:list={['text-[15px] font-bold', href && 'underline']}>House cleaning in {name}</p>
+            {picture && town.cityPhotoCredit && <p class="text-xs">{town.cityPhotoCredit}</p>}
           </div>
         </Card>
       </li>

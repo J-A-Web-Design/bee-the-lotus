@@ -22,7 +22,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   /* Keeps in-page links clear of the sticky header */
-  html { scroll-padding-top: 5rem; }
+  html { scroll-padding-top: 5.5rem; }
   body { @apply bg-white font-body text-base leading-[1.45] text-ink antialiased; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
@@ -50,8 +50,8 @@
   /* Fraunces is only loaded in SemiBold, as in the design */
   .font-display { font-weight: 600; }
 
-  /* The soft lift under every card. Linked cards deepen it on hover. */
-  .card, .card-link { box-shadow: 0 2px 12px rgb(18 18 18 / 0.08); }
+  /* Every card: the yellow edge and a soft lift. Linked cards deepen the lift on hover. */
+  .card, .card-link { border: 1.5px solid var(--color-honey); box-shadow: 0 2px 12px rgb(18 18 18 / 0.08); }
 
   /* Links inside body copy */
   .link { @apply underline underline-offset-2 decoration-1 hover:decoration-2; }

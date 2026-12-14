@@ -75,6 +75,6 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
     <p>The <a href="/faq/" class="link">house cleaning FAQ</a> covers what is not included. For anything else, <a href="/contact/" class="link">send us your question</a>.</p>
   </section>
 
-  <Faq heading="Common questions" items={serviceFaqs} />
-  <Steps cream />
+  <Steps />
+  <Faq heading="Common questions" items={serviceFaqs} more={{ href: '/faq/', label: 'See all questions' }} cream />
 </PageLayout>

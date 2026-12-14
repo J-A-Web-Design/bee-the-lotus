@@ -7,17 +7,17 @@ interface Props {
   heading: string;
   class?: string;
   all?: boolean;
-  // Adds the starting price and what is included, as on the home page
-  prices?: boolean;
+  // Adds the starting price. 'full' also lists what is included, as on the home page.
+  prices?: 'full' | 'short';
 }
 
-const { heading, class: className, all = false, prices = false } = Astro.props;
+const { heading, class: className, all = false, prices } = Astro.props;
 const cards = [...Object.values(services), ...(all ? otherServices : [])];
 const smallest = SIZES[0].toLowerCase().replace('up to', 'Up to');
 const details: Record<string, { price: number; note: string[]; included: string[] }> = {
-  '/standard-cleaning/': { price: PRICES.standardOnce[0], note: [`${smallest}, one time.`, `Recurring from $${PRICES.standardRecurring[0]}.`], included: ['Dusting and surfaces', 'Floors vacuumed and mopped', 'Kitchen and bathrooms cleaned'] },
-  '/deep-cleaning/': { price: PRICES.deep[0], note: [`${smallest}.`], included: ['Everything in Standard', 'Baseboards and doors', 'Cabinet exteriors and backsplash'] },
-  '/move-out-cleaning/': { price: PRICES.move[0], note: [`${smallest}.`], included: ['Everything in Deep', 'Walls spot cleaned and vents', 'Behind appliances and range hood'] },
+  '/standard-cleaning/': { price: PRICES.standardOnce[0], note: [`${smallest}, one time.`, `Recurring from $${PRICES.standardRecurring[0]}.`], included: services.standard.summary },
+  '/deep-cleaning/': { price: PRICES.deep[0], note: [`${smallest}.`], included: services.deep.summary },
+  '/move-out-cleaning/': { price: PRICES.move[0], note: [`${smallest}.`], included: services.move.summary },
 };
 ---
 
@@ -27,7 +27,7 @@ const details: Record<string, { price: number; note: string[]; included: string[
     {cards.map((service) => {
       const detail = prices ? details[service.href] : undefined;
       // The deep clean card is dark, to stand out
-      const dark = prices && service.href === '/deep-cleaning/';
+      const dark = prices === 'full' && service.href === '/deep-cleaning/';
       return (
         <li class="flex">
           <a href={service.href} class:list={['card-link flex w-full flex-col gap-3.5 rounded-[1.75rem] border-[1.5px] border-honey px-7 pt-7 pb-8', dark ? 'bg-ink text-white' : 'bg-white']}>
@@ -40,12 +40,14 @@ const details: Record<string, { price: number; note: string[]; included: string[
             {detail && (
               <>
                 <p class:list={['font-display text-[2.125rem] leading-[1.15]', dark && 'text-honey']}>From ${detail.price}</p>
-                <p class="text-[13px] leading-[1.15]">{detail.note.map((line) => <span class="block">{line}</span>)}</p>
-                <ul class="flex flex-col gap-3.5 text-[15px] leading-[1.2]">
-                  {detail.included.map((item) => (
-                    <li class="flex gap-1.5"><span aria-hidden="true">✓</span>{item}</li>
-                  ))}
-                </ul>
+                <p class="text-[13px] leading-[1.15]">{(prices === 'short' ? [`${smallest}.`] : detail.note).map((line) => <span class="block">{line}</span>)}</p>
+                {prices === 'full' && (
+                  <ul class="flex flex-col gap-3.5 text-[15px] leading-[1.2]">
+                    {detail.included.map((item) => (
+                      <li class="flex gap-1.5"><span aria-hidden="true">✓</span>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </>
             )}
           </a>

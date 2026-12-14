@@ -17,8 +17,5 @@ export const business = {
 
 export const towns = [
   'Edmonton', 'Sherwood Park', 'St. Albert', 'Spruce Grove', 'Stony Plain', 'Leduc', 'Devon',
-  'Beaumont', 'Mornville', 'Fort Saskatchewan', 'Gibbons', 'Ardrossan', 'Calgary', 'Airdrie',
+  'Beaumont', 'Morinville', 'Fort Saskatchewan', 'Gibbons', 'Ardrossan', 'Calgary', 'Airdrie',
 ];
-
-/** Towns that have their own page. Add a town here once its page exists. */
-export const townPages: Record<string, string> = { Edmonton: '/edmonton/' };

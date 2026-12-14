@@ -1,5 +1,6 @@
 ---
-// Shows the uploaded photo, or a placeholder until there is one
+// Shows the uploaded photo, or an empty block until there is one.
+// The bracketed label shows only while developing, so it is never published.
 import { Image } from 'astro:assets';
 import type { Photo } from '../data/images';
 
@@ -25,5 +26,5 @@ const { label, photo, class: className, eager = false } = Astro.props;
     class:list={['block w-full rounded-2xl object-cover', className]}
   />
 ) : (
-  <div class:list={['flex items-center justify-center rounded-2xl bg-sand px-2 text-center text-[13px] font-bold', className]}>[{label}]</div>
+  <div class:list={['flex items-center justify-center rounded-2xl bg-sand px-2 text-center text-[13px] font-bold', className]}>{import.meta.env.DEV && `[${label}]`}</div>
 )}

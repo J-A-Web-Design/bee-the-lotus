@@ -10,13 +10,12 @@ import timeIcon from '../assets/figma/problem-time.svg?url';
 import priceIcon from '../assets/figma/problem-price.svg?url';
 import listIcon from '../assets/figma/problem-list.svg?url';
 import HeroArt from '../components/HeroArt.astro';
-import BeeDoodle from '../components/BeeDoodle.astro';
 import Cta from '../components/Cta.astro';
-import fiveStars from '../assets/figma/stars-five.svg?url';
-import google from '../assets/google.svg?url';
+import Reviews from '../components/Reviews.astro';
 import stars from '../assets/figma/stars.svg?url';
 import { homeFaqs } from '../data/faqs';
 import { REVIEWS_URL, business, towns } from '../data/site';
+import { townList } from '../data/towns';
 
 const title = 'House Cleaning in Edmonton and Calgary | BeeTheLotus';
 const description = 'Standard, deep and move in/out cleaning. Choose your home size, see your total online and book.';
@@ -25,12 +24,6 @@ const problems = [
   [timeIcon, 'No time to clean', 'Work and family fill the week, and the floors and bathrooms wait.', 'Book a one-time or recurring clean and get that time back.'],
   [priceIcon, 'Unclear pricing', 'It is hard to plan when you have to chase someone for a quote.', 'Pick your service and home size online and [see your total](/faq/) before you pay.'],
   [listIcon, 'Not knowing what is included', '"A clean" can mean different things to different people.', 'Every package has a room by room task list, so you know what gets done.'],
-];
-
-const reviews = [
-  ['"Kendra & Mike have been cleaning our home for years."', 'Stacy W.'],
-  ['"They did a deep clean on our home and left our home sparkling!"', 'Shana T.'],
-  ['"The house is spotless and smells wonderful when we come home"', 'Darcy B.'],
 ];
 
 // The design shows eight questions here; the FAQ page has them all
@@ -44,7 +37,8 @@ const schema = {
   url: Astro.site?.href,
   telephone: business.phoneHref.replace('tel:', ''),
   email: business.email,
-  areaServed: towns.map((name) => ({ '@type': 'City', name })),
+  address: { '@type': 'PostalAddress', addressLocality: 'Edmonton', addressRegion: 'AB', addressCountry: 'CA' },
+  areaServed: townList.filter((town) => town.published).map((town) => ({ '@type': 'City', name: town.name })),
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -61,11 +55,11 @@ const schema = {
 <PageLayout title={title} description={description}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-  <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:flex-row lg:gap-20 lg:py-0 lg:pr-0 lg:pl-20">
-    <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5 lg:py-20">
+  <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:min-h-[clamp(27rem,calc(100svh-12.3125rem),48rem)] lg:flex-row lg:gap-20 lg:py-0 lg:pr-0 lg:pl-20">
+    <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5 lg:py-6">
       <h1 id="page-title" class="font-bold">House cleaning in Edmonton and Calgary</h1>
-      <p class="font-display text-[2.75rem] leading-[1.08] lg:max-w-[33rem] lg:text-[4.5rem]">{business.tagline}</p>
-      <p class="text-lg">Standard, Deep Clean and Move In/Out. See your price online, then book.</p>
+      <p class="font-display text-[2.125rem] leading-[1.1] lg:max-w-[33rem] lg:text-[3.25rem] xl:text-[4.5rem]">{business.tagline}</p>
+      <p class="text-lg">BeeTheLotus cleans homes in Edmonton and Calgary. We offer Standard, Deep and Move In/Out cleaning. You see your price online, then book.</p>
       <Cta variant="hero" onPhones />
       <p class="flex items-center gap-2.5">
         <img src={stars} alt="Rated 4.6 out of 5" width="120" height="24" />
@@ -91,42 +85,16 @@ const schema = {
     </ul>
   </section>
 
-  <ServiceCards heading="Our cleaning services" class="bg-cream" prices>
+  <ServiceCards heading="Our cleaning services" class="bg-cream" prices="full">
     <Cta />
   </ServiceCards>
   <MeetCleaner white />
   <BeforeAfter pairs={['Living room', 'Chair']} bee cream />
   <Steps bee cards />
 
-  <section aria-labelledby="reviews-title" class="section relative flex flex-col items-start gap-8 bg-cream">
-    <BeeDoodle class="top-1 right-2.5 w-[5.625rem] lg:top-6 lg:right-[5.625rem] lg:w-[11.25rem]" />
-    <h2 id="reviews-title" class="heading">What clients say</h2>
-    <p class="font-bold">4.6 stars from 10 Google reviews</p>
-    <ul class="grid w-full gap-5 lg:grid-cols-3">
-      {reviews.map(([quote, name]) => (
-        <li class="card flex flex-col gap-4 rounded-2xl bg-white p-6">
-          <p class="flex items-center justify-between gap-3 text-[15px] font-bold">
-            <img src={fiveStars} alt="Rated 5 out of 5" width="112" height="20" />
-            <span class="flex items-center gap-1.5">
-              <img src={google} alt="" width="18" height="18" />
-              Google
-            </span>
-          </p>
-          <figure class="flex grow flex-col gap-4">
-            <blockquote class="grow text-lg">{quote}</blockquote>
-            <figcaption class="flex items-center gap-3">
-              <span aria-hidden="true" class="flex size-11 flex-none items-center justify-center rounded-full bg-honey font-display text-lg">{name[0]}</span>
-              <span class="flex flex-col gap-0.5">
-                <span class="font-bold">{name}</span>
-                <a href={REVIEWS_URL} class="text-sm underline">Read on Google</a>
-              </span>
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+  <Reviews cream>
     <Cta label="Book your clean" />
-  </section>
+  </Reviews>
 
   <section aria-labelledby="areas-title" class="flex flex-col items-start gap-6 px-6 py-12 lg:p-20">
     <h2 id="areas-title" class="heading">Where we clean</h2>
