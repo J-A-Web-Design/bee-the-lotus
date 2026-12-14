@@ -1,0 +1,24 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from './PageHero.astro';
+
+interface Props {
+  name: string;
+  sections: string[][];
+}
+
+const { name, sections } = Astro.props;
+---
+
+{/* Kept out of search until the bracketed draft text is replaced */}
+<PageLayout title={`${name} | BeeTheLotus`} description={`${name} for BeeTheLotus.`} cta={false} noindex>
+  <PageHero eyebrow={name} heading={name} intro="Draft outline. Replace the bracketed items and have it checked before launch." />
+  <div class="flex flex-col gap-4 px-6 py-12 lg:p-20">
+    {sections.map(([heading, text]) => (
+      <section>
+        <h2 class="subheading">{heading}</h2>
+        <p class="mt-1">{text}</p>
+      </section>
+    ))}
+  </div>
+</PageLayout>

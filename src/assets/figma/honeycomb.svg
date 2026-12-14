@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="440" height="362.476" viewBox="0 0 440 362.476" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Honeycomb" clip-path="url(#clip0_0_46)">
+<path id="Vector" d="M188.571 0L251.429 35.619V108.952L188.571 144.571L125.714 108.952V35.619L188.571 0Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_2" d="M314.286 0L377.143 35.619V108.952L314.286 144.571L251.429 108.952V35.619L314.286 0Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_3" d="M125.714 108.952L188.571 144.571V217.905L125.714 253.524L62.8571 217.905V144.571L125.714 108.952Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_4" d="M251.429 108.952L314.286 144.571V217.905L251.429 253.524L188.571 217.905V144.571L251.429 108.952Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_5" d="M377.143 108.952L440 144.571V217.905L377.143 253.524L314.286 217.905V144.571L377.143 108.952Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_6" d="M188.571 217.905L251.429 253.524V326.857L188.571 362.476L125.714 326.857V253.524L188.571 217.905Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+<path id="Vector_7" d="M314.286 217.905L377.143 253.524V326.857L314.286 362.476L251.429 326.857V253.524L314.286 217.905Z" fill="#FFC62A" stroke-width="8.38095" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_46">
+<rect width="440" height="362.476" fill="white"/>
+</clipPath>
+</defs>
+</svg>

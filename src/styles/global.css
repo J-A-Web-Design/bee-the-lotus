@@ -1,42 +1,35 @@
 @import "tailwindcss";
-@import "./theme.css";
-@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #121212;
+  --color-honey: #ffc62a;
+  --color-cream: #fff7e0;
+  --color-sand: #ede3c4;
+  --color-field: #8a8a8a;
+  --color-rule: #3a3a3a;
+  --color-mute: #bdbdbd;
+}
+
+@theme inline {
+  --font-display: var(--font-gloock), Georgia, serif;
+  --font-body: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+}
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: var(--font-body);
-    color: var(--color-text);
-    transition: background-color 0.3s;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    line-height: 1.2;
-    color: var(--color-text);
-  }
-
-  .dark body,
-  body.dark-mode {
-    background-color: var(--color-dark);
-    color: var(--color-surface);
-  }
-
-  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
-  body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
-  body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
-    color: var(--color-surface);
-  }
-
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-body text-base leading-[1.45] text-ink antialiased; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+    html { scroll-behavior: auto; }
   }
+}
+
+@layer components {
+  .section { @apply px-6 py-12 lg:px-20 lg:py-[5.5rem]; }
+  .section-tight { @apply px-6 py-8 lg:px-20 lg:py-14; }
+  .heading { @apply font-display text-[2rem] leading-[1.12] lg:text-[2.75rem]; }
+  .subheading { @apply font-display text-2xl leading-[1.12]; }
+  .button { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-center font-bold; }
 }

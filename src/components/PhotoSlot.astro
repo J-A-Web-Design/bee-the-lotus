@@ -1,0 +1,11 @@
+---
+// Stands in for a real photo until the client supplies it
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<div class:list={['flex items-center justify-center rounded-2xl bg-sand px-2 text-center text-[13px] font-bold', className]}>[{label}]</div>

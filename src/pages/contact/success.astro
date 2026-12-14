@@ -1,42 +1,8 @@
 ---
-// Landing page for the contact form when JavaScript is off: Netlify Forms
-// redirects here after a normal POST. Not indexed and left out of the sitemap.
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Banner from '../../components/Banner.astro';
-import { brand } from '../../config/brand';
-import { client } from '../../data/client';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 ---
 
-<BaseLayout noindex title="Message Received" description={`Thank you for contacting ${brand.name}.`}>
-  <Header slot="header" />
-
-  <Banner title="Message Received" />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
-      <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-accent/10">
-        <svg class="size-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <h2 class="font-heading text-h2 font-bold uppercase text-green-800">Thank you</h2>
-      <p class="mt-4 text-text-muted leading-relaxed">
-        Thank you for reaching out. We'll get back to you within one business day.
-      </p>
-      <p class="mt-2 text-text-muted leading-relaxed">
-        Need us sooner? Call
-        <a href={`tel:${client.phoneForTel}`} class="font-medium text-primary-light hover:text-primary">{client.phoneFormatted}</a>.
-      </p>
-      <a
-        href="/"
-        class="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-md bg-lime-700 px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        Back to Home
-      </a>
-    </div>
-  </section>
-
-  <Footer slot="footer" />
-</BaseLayout>
+<PageLayout title="Enquiry sent | BeeTheLotus" description="Your enquiry was sent to BeeTheLotus." noindex>
+  <PageHero eyebrow="Enquiry sent" heading="Thank you for getting in touch" intro="We have your message. Our hours are Monday to Friday 9 am to 5 pm, and Saturday 9 am to 12 pm." />
+</PageLayout>

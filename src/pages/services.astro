@@ -1,135 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Banner from '../components/Banner.astro';
-import CTA from '../components/CTA.astro';
-import { Image } from 'astro:assets';
-import { brand } from '../config/brand';
-import { client } from '../data/client';
-import { reader } from '../lib/keystatic';
-
-const servicesPage = await reader.singletons.servicesPage.read();
-
-const serviceEntries = await reader.collections.services.all();
-const services = [...serviceEntries]
-  .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
-  .map(({ entry }) => ({
-    title: entry.title,
-    image: entry.image,
-    points: entry.points,
-  }));
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Steps from '../components/Steps.astro';
+import PagePhoto from '../components/PagePhoto.astro';
 ---
 
-<BaseLayout
-  title={`Cleaning Services in NC | ${brand.name}`}
-  description={`Dusting, disinfecting, vacuuming and mopping with non-toxic products. Natural cleaning from ${brand.name} in Raleigh, NC.`}
-  image="https://ik.imagekit.io/boxhuwbys/dusting-natural-cleaning-crew.jpg"
-  imageAlt="Dusting: natural cleaning service in North Carolina"
+<PageLayout
+  title="House Cleaning Services | BeeTheLotus"
+  description="Six house cleaning services, including standard, deep and move in/out. See your total online before you pay."
 >
-  <Header slot="header" />
-
-  <Banner title="Our Services" />
-
-  <section class="py-section">
-    <div class="mx-auto max-w-site px-4 sm:px-6">
-
-      <div class="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
-        <h2 class="font-heading text-h2 font-bold uppercase text-green-800">
-          {servicesPage?.heading}
-        </h2>
-
-        <p class="mt-3 text-text-muted leading-relaxed">
-          {servicesPage?.description}
-        </p>
-      </div>
-
-      <div class="space-y-8">
-      {services.map((service, index) => (
-        <div class="grid grid-cols-1 overflow-hidden rounded-xl border border-border bg-background shadow-sm md:grid-cols-2">
-
-          <!-- Image -->
-          <div class:list={[
-            "h-full",
-            index % 2 !== 0 && "md:order-2"
-          ]}>
-            <Image
-              src={service.image}
-              alt={`${service.title}: natural cleaning service in North Carolina`}
-              inferSize
-              widths={[400, 600, 760]}
-              sizes="(min-width: 1280px) 616px, (min-width: 768px) 50vw, 100vw"
-              class="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <!-- Content -->
-          <div class="flex flex-col justify-center p-8">
-            <h3 class="font-heading text-h3 font-semibold text-text">
-              {service.title}
-            </h3>
-
-            <ul class="mt-5 space-y-3 text-text-muted">
-              {service.points.map((point) => (
-                <li class="flex items-start gap-3">
-                  <span class="mt-2 size-2 shrink-0 rounded-full bg-primary"></span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-        </div>
-      ))}
-      </div>
-
-
-
-    <div class="rounded-xl border border-border bg-background p-8 shadow-sm mt-8">
-
-      <div class="mb-8">
-        <h2 class="font-heading text-h3 font-bold text-text text-center">
-          {servicesPage?.uponRequestHeading}
-        </h2>
-
-        <p class="mt-2 text-text-muted text-center">
-          {servicesPage?.uponRequestDescription}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-x-12 gap-y-4 sm:grid-cols-2">
-        {servicesPage?.uponRequestItems.map((item) => (
-          <div class="flex items-start gap-3">
-            <span class="mt-2 size-2 shrink-0 rounded-full bg-primary"></span>
-            <span class="text-text-muted">{item}</span>
-          </div>
-        ))}
-      </div>
-
-  </div>
-
-    <!-- Areas we serve -->
-    <div class="mt-8 rounded-xl border border-border bg-background p-8 shadow-sm">
-      <h2 class="font-heading text-h3 font-bold text-text text-center">Areas We Serve</h2>
-      <p class="mt-2 text-center text-text-muted">We clean homes in these North Carolina towns:</p>
-      <ul class="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3" role="list">
-        {client.serviceAreas.map((town) => (
-          <li class="flex items-center gap-2 text-text-muted">
-            <svg class="size-4 shrink-0 text-primary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
-            </svg>
-            {town}, {client.address.state}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    </div>
-  </section>
-
-  <CTA />
-
-  <Footer slot="footer" />
-</BaseLayout>
+  <PageHero eyebrow="House cleaning services" heading="Pick the clean your home needs" intro="Six cleaning services. See your total online before you pay." />
+  <PagePhoto label="Photo of Kendra and Mike at work" />
+  <ServiceCards heading="Our cleaning services" class="bg-cream" all />
+  <Steps />
+</PageLayout>

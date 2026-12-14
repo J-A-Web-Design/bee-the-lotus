@@ -1,91 +1,120 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import TrustBar from '../components/TrustBar.astro';
-import Services from '../components/Services.astro';
-import About from '../components/About.astro';
-import Reviews from '../components/Reviews.astro';
-import Gallery from '../components/Gallery.astro';
-import CTA from '../components/CTA.astro';
-import { brand } from '../config/brand';
-import { reader } from '../lib/keystatic';
-import { localBusinessSchema } from '../lib/schema';
+import PageLayout from '../layouts/PageLayout.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import MeetCleaner from '../components/MeetCleaner.astro';
+import Steps from '../components/Steps.astro';
+import TownCards from '../components/TownCards.astro';
+import Faq from '../components/Faq.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import timeIcon from '../assets/figma/problem-time.svg?url';
+import priceIcon from '../assets/figma/problem-price.svg?url';
+import listIcon from '../assets/figma/problem-list.svg?url';
+import honeycomb from '../assets/figma/honeycomb.svg?url';
+import stars from '../assets/figma/stars.svg?url';
+import { homeFaqs } from '../data/faqs';
+import { BOOKING_URL, REVIEWS_URL, business, towns } from '../data/site';
 
-const homepage = await reader.singletons.homepage.read();
+const title = 'House Cleaning in Edmonton and Calgary | BeeTheLotus';
+const description = 'Standard, deep and move in/out cleaning. Choose your home size, see your total online and book.';
 
-const previewDescriptions: Record<string, string> = {
-  'Dusting': 'We carefully dust all surfaces, shelves, and hard-to-reach areas to keep your home fresh and allergen-free.',
-  'Disinfecting and Scrubbing': 'We scrub and disinfect bathrooms, kitchens, and high-touch surfaces using safe, non-toxic products.',
-  'Vacuuming and Mopping': 'We vacuum carpets and mop hard floors throughout your home, leaving every room spotless.',
+const problems = [
+  [timeIcon, 'No time to clean', 'Work and family fill the week, and the floors and bathrooms wait.', 'Book a one-time or recurring clean and get that time back.'],
+  [priceIcon, 'Unclear pricing', 'It is hard to plan when you have to chase someone for a quote.', 'Pick your service and home size online and see your total before you pay.'],
+  [listIcon, 'Not knowing what is included', '"A clean" can mean different things to different people.', 'Every package has a room by room task list, so you know what gets done.'],
+];
+
+const reviews = [
+  ['"Kendra & Mike have been cleaning our home for years."', 'Stacy W.'],
+  ['"They did a deep clean on our home and left our home sparkling!"', 'Shana T., deep clean'],
+  ['"The house is spotless and smells wonderful when we come home"', 'Darcy B., every two weeks'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HouseCleaningService',
+  name: business.name,
+  description,
+  url: Astro.site?.href,
+  telephone: business.phoneHref.replace('tel:', ''),
+  email: business.email,
+  areaServed: towns.map((name) => ({ '@type': 'City', name })),
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '12:00' },
+  ],
+  sameAs: [business.instagramUrl],
 };
-
-const allServices = await reader.collections.services.all();
-const previewServices = [...allServices]
-  .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
-  .slice(0, 3)
-  .map(({ entry }) => ({
-    title: entry.title,
-    description: previewDescriptions[entry.title] ?? entry.points[0] ?? '',
-    href: '/services',
-  }));
-
-const allReviews = await reader.collections.reviews.all();
-const previewReviews = allReviews.slice(0, 3).map(({ entry }) => ({
-  quote: entry.quote,
-  name: entry.name,
-  location: entry.location,
-  rating: entry.rating,
-}));
-
-const trustItems = homepage
-  ? homepage.trustItems.map((item: { label: string; value: string }) => ({ label: item.label, value: item.value }))
-  : undefined;
-const aboutBody = homepage ? [...homepage.aboutBody] : undefined;
-const aboutBenefits = homepage ? [...homepage.aboutBenefits] : undefined;
 ---
 
-<BaseLayout
-  title={`Natural House Cleaning in NC | ${brand.name}`}
-  description={brand.seo.description}
-  schema={localBusinessSchema({
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Natural Cleaning Services',
-      itemListElement: allServices.map(({ entry }) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: entry.title, areaServed: 'North Carolina' },
-      })),
-    },
-  })}
->
-  <Header slot="header" />
+<PageLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-  <Hero
-    topper={homepage?.heroTopper}
-    heading={homepage?.heroHeading}
-    description={homepage?.heroDescription}
-    ctaLabel={homepage?.heroCtaLabel}
-    secondaryLabel={homepage?.heroSecondaryLabel}
-  />
-  <!-- TODO: confirm with client: "Licensed" and "10+ Years Experience" (trustItems in src/content/homepage/index.json) -->
-  <TrustBar items={trustItems} />
-  <Services services={previewServices} />
-  <!-- TODO: confirm with client: "Trusted by homeowners for over 10 years" (heading + body) and "Background-checked, licensed professionals" (src/content/homepage/index.json) -->
-  <About
-    topper={homepage?.aboutTopper}
-    heading={homepage?.aboutHeading}
-    body={aboutBody}
-    benefits={aboutBenefits}
-  />
-  <Reviews reviews={previewReviews} />
-  <!-- <Gallery /> -->
-  <CTA
-    title={homepage?.ctaTitle}
-    description={homepage?.ctaDescription}
-    buttonText={homepage?.ctaButtonText}
-  />
+  <section aria-labelledby="page-title" class="section flex flex-col items-center gap-8 lg:flex-row lg:gap-16">
+    <div class="flex w-full flex-1 flex-col items-start gap-5">
+      <h1 id="page-title" class="text-sm font-bold">House cleaning in Edmonton and Calgary</h1>
+      <p class="font-display text-[2.75rem] leading-[1.08] lg:text-[4.5rem]">{business.tagline}</p>
+      <p class="text-lg">Standard, Deep Clean and Move In/Out. See your price online, then book.</p>
+      <a href={BOOKING_URL} class="button w-full bg-honey sm:w-auto">Get a free quote and book</a>
+      <p class="flex items-center gap-2.5">
+        <img src={stars} alt="Rated 4.6 out of 5" width="120" height="24" />
+        <span><strong>4.6</strong> on <a href={REVIEWS_URL} class="underline">Google</a></span>
+      </p>
+    </div>
+    <div class="relative aspect-[440/362.476] w-full max-w-[27.5rem] flex-none lg:w-[27.5rem]">
+      <img src={honeycomb} alt="" width="440" height="362" class="size-full" />
+      {/* Mascot image slot */}
+      <div class="absolute top-[19.9%] left-0 flex h-[66%] w-1/2 items-center justify-center rounded-3xl bg-cream text-sm">Her bee mascot</div>
+    </div>
+  </section>
 
-  <Footer slot="footer" />
-</BaseLayout>
+  <section aria-labelledby="problems-title" class="section flex flex-col gap-8">
+    <h2 id="problems-title" class="heading">A clean home, without giving up your weekend</h2>
+    <ul class="grid gap-4 lg:grid-cols-3 lg:gap-5">
+      {problems.map(([icon, name, problem, solution]) => (
+        <li class="flex flex-col items-start gap-3 rounded-2xl bg-cream p-6">
+          <span class="flex size-11 items-center justify-center rounded-full bg-honey">
+            <img src={icon} alt="" width="24" height="24" />
+          </span>
+          <h3 class="subheading">{name}</h3>
+          <p>{problem}</p>
+          <p class="font-bold">{solution}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <ServiceCards heading="Our cleaning services" class="bg-cream" />
+  <BeforeAfter pairs={['Living room', 'Bathtub', 'Bathroom sink']} />
+  <MeetCleaner />
+  <Steps />
+
+  <section aria-labelledby="reviews-title" class="section flex flex-col items-start gap-8 bg-cream">
+    <h2 id="reviews-title" class="heading">What clients say</h2>
+    <p class="font-bold">4.6 stars from 10 Google reviews</p>
+    <ul class="grid w-full gap-5 lg:grid-cols-3">
+      {reviews.map(([quote, name]) => (
+        <li class="rounded-[1.25rem] bg-white p-6">
+          <figure class="flex flex-col gap-3">
+            <blockquote class="text-lg">{quote}</blockquote>
+            <figcaption class="text-sm font-bold">{name}</figcaption>
+            <a href={REVIEWS_URL} class="text-sm underline">Read on Google</a>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="areas-title" class="flex flex-col items-start gap-6 px-6 py-12 lg:p-20">
+    <h2 id="areas-title" class="heading">Where we clean</h2>
+    <p class="text-lg">Edmonton and the communities around it.</p>
+    <div class="w-full"><TownCards names={towns.slice(0, 3)} tall /></div>
+    <a href="/areas/" class="button bg-ink text-white">See all areas we serve</a>
+  </section>
+
+  <Faq heading="Frequently asked questions" items={homeFaqs} />
+</PageLayout>

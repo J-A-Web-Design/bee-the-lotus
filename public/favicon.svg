@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="14" fill="#2F6F4E" />
-    <g transform="translate(30,33) rotate(-28)">
-        <path d="M0,-18 C11,-14 11,10 0,18 C-11,10 -11,-14 0,-18 Z" fill="#FAFAF7" />
-        <path d="M0,-13 C0,-4 0,4 0,13" stroke="#2F6F4E" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.55" />
-        <path d="M0,18 L0,25" stroke="#4CAF7A" stroke-width="2.6" stroke-linecap="round" />
-    </g>
-    <path transform="translate(47,17)" d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5 Z" fill="#A3D9A5" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#ffc62a" d="M12 1l9.53 5.5v11L12 23l-9.53-5.5v-11z"/></svg>

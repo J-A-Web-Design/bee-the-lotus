@@ -1,224 +1,51 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Banner from '../../components/Banner.astro';
-import { brand } from '../../config/brand';
-import { client } from '../../data/client';
-import { reader } from '../../lib/keystatic';
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { business } from '../../data/site';
 
-const contact = await reader.singletons.contact.read();
+const fields = [
+  { label: 'Name', name: 'name', type: 'text', autocomplete: 'name' },
+  { label: 'Postal code', name: 'postal-code', type: 'text', autocomplete: 'postal-code' },
+  { label: 'Phone', name: 'phone', type: 'tel', autocomplete: 'tel' },
+  { label: 'Email', name: 'email', type: 'email', autocomplete: 'email' },
+] as const;
+const input = 'w-full rounded-lg border border-field bg-white px-4 text-base font-normal';
+const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
 ---
 
-<BaseLayout title={`Get a Cleaning Quote in NC | ${brand.name}`} description={`Contact ${brand.name} for a quote on North Carolina natural cleaning. Call ${client.phoneFormatted} for eco-friendly house cleaning in Raleigh, NC.`}>
-  <Header slot="header" />
-
-  <Banner title="Contact Us" />
-
-  <section class="py-section">
-    <div class="mx-auto grid max-w-site grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:gap-14">
-
-      <!-- Form -->
-      <div id="contact-form" class="lg:col-span-3">
-        <div id="contact-form-fields">
-        <h2 class="font-heading text-h2 font-bold uppercase text-green-800">Send us a message</h2>
-        <p class="mt-2 mb-8 text-text-muted">
-          {contact?.intro}
-        </p>
-
-        <form
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          action="/contact/success/"
-          data-astro-reload
-          data-contact-form
-          class="flex flex-col gap-5"
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden" aria-hidden="true">
-            <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-          </p>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text">Name <span class="text-accent" aria-hidden="true">*</span></span>
-            <input
-              type="text"
-              name="name"
-              required
-              autocomplete="name"
-              class="min-h-[44px] rounded-md border border-border bg-background px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
+<PageLayout
+  title="Contact | BeeTheLotus"
+  description="Ask BeeTheLotus a question by phone, email or enquiry form. Open Monday to Friday and Saturday morning."
+>
+  <PageHero eyebrow="Contact BeeTheLotus" heading="Ask us a question" intro="Ready to book? Get your price online. Otherwise send a note below." />
+  <div class="grid items-start gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:p-20">
+    <section aria-labelledby="form-title" class="rounded-[1.25rem] bg-cream p-6">
+      <h2 id="form-title" class="font-display text-[1.75rem] leading-[1.12]">Send an enquiry</h2>
+      <form name="contact" method="POST" action="/contact/success/" data-netlify="true" netlify-honeypot="bot-field" class="mt-4 flex flex-col items-start gap-4">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave this empty <input name="bot-field" /></label></p>
+        {fields.map((field) => (
+          <label class={label}>
+            {field.label}
+            <input class={`${input} h-[3.25rem]`} type={field.type} name={field.name} autocomplete={field.autocomplete} required />
           </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text">Email <span class="text-accent" aria-hidden="true">*</span></span>
-            <input
-              type="email"
-              name="email"
-              required
-              autocomplete="email"
-              class="min-h-[44px] rounded-md border border-border bg-background px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text">Phone</span>
-            <input
-              type="tel"
-              name="phone"
-              autocomplete="tel"
-              inputmode="tel"
-              class="min-h-[44px] rounded-md border border-border bg-background px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-medium text-text">Message <span class="text-accent" aria-hidden="true">*</span></span>
-            <textarea
-              name="message"
-              rows="5"
-              required
-              class="min-h-[120px] rounded-md border border-border bg-background px-4 py-2.5 text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-y"
-            ></textarea>
-          </label>
-
-          <!-- Filled from the template below when sending fails -->
-          <div id="contact-form-error" role="alert"></div>
-
-          <button
-            type="submit"
-            class="mt-2 inline-flex min-h-[44px] cursor-pointer items-center justify-center self-start rounded-md bg-lime-700 px-8 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Send Message
-          </button>
-        </form>
-        </div>
-
-        <!-- Source for the error message; copied into #contact-form-error -->
-        <div id="contact-error-template" hidden>
-          <div class="rounded-md border border-red-700 bg-red-50 p-4 text-sm text-red-900">
-            <p class="font-semibold">Sorry, your message could not be sent.</p>
-            <p class="mt-1">
-              Please try again, or reach us directly at
-              <a href={`tel:${client.phoneForTel}`} class="font-semibold underline">{client.phoneFormatted}</a>
-              or
-              <a href={`mailto:${client.email}`} class="font-semibold underline">{client.email}</a>.
-            </p>
-          </div>
-        </div>
-
-        <p id="contact-form-status" class="sr-only" role="status"></p>
-
-        <div id="contact-form-success" class="hidden text-center sm:text-left">
-          <div class="mx-auto mb-6 flex size-16 items-center justify-center rounded-full bg-accent/10 sm:mx-0">
-            <svg class="size-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h2 id="contact-form-success-heading" tabindex="-1" class="font-heading text-h2 font-bold uppercase text-green-800 focus:outline-none">Message Received</h2>
-          <p class="mt-4 text-text-muted leading-relaxed">
-            Thank you for reaching out. We'll get back to you within one business day.
-          </p>
-        </div>
-
-        <script>
-          // Netlify Forms over fetch: success is shown only when the POST
-          // actually succeeds. Without JS the form posts normally and lands on
-          // /contact/success/. Bound on every page load (ClientRouter).
-          function bindContactForm() {
-            const form = document.querySelector<HTMLFormElement>('form[data-contact-form]');
-            if (!form || form.dataset.bound === 'true') return;
-            form.dataset.bound = 'true';
-
-            const fields = document.getElementById('contact-form-fields');
-            const success = document.getElementById('contact-form-success');
-            const successHeading = document.getElementById('contact-form-success-heading');
-            const status = document.getElementById('contact-form-status');
-            const errorBox = document.getElementById('contact-form-error');
-            const errorTemplate = document.getElementById('contact-error-template');
-            const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-            const buttonLabel = button?.textContent?.trim() ?? 'Send Message';
-
-            form.addEventListener('submit', async (event) => {
-              event.preventDefault();
-              if (errorBox) errorBox.replaceChildren();
-              if (button) {
-                button.disabled = true;
-                button.textContent = 'Sending...';
-              }
-
-              try {
-                const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-                const response = await fetch('/', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                  body,
-                });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-                form.reset();
-                fields?.classList.add('hidden');
-                success?.classList.remove('hidden');
-                if (status) status.textContent = "Message sent. Thank you, we'll get back to you within one business day.";
-                successHeading?.focus();
-              } catch {
-                // Keep what the visitor typed; show how else to reach us.
-                if (errorBox && errorTemplate) errorBox.replaceChildren(...Array.from(errorTemplate.children, (el) => el.cloneNode(true)));
-              } finally {
-                if (button) {
-                  button.disabled = false;
-                  button.textContent = buttonLabel;
-                }
-              }
-            });
-          }
-
-          bindContactForm();
-          document.addEventListener('astro:page-load', bindContactForm);
-        </script>
-      </div>
-
-      <!-- Contact info sidebar -->
-      <div class="space-y-8 lg:col-span-2">
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">Call Us</h3>
-          <a href={`tel:${client.phoneForTel}`} class="mt-1 block text-primary-light font-medium transition-colors hover:text-primary">
-            {client.phoneFormatted}
-          </a>
-        </div>
-
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">Email Us</h3>
-          <a href={`mailto:${client.email}`} class="mt-1 block text-primary-light font-medium transition-colors hover:text-primary">
-            {client.email}
-          </a>
-        </div>
-
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">Visit Us</h3>
-          <a
-            href={client.address.mapLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-1 block text-text-muted transition-colors hover:text-text"
-          >
-            {client.address.city}, {client.address.state}
-          </a>
-        </div>
-
-        <div>
-          <h3 class="font-heading text-lg font-semibold text-text">Hours</h3>
-          <p class="mt-1 text-text-muted">
-            {contact?.hours.map((item: { label: string; time: string }) => (
-              <>{item.label}: {item.time}<br /></>
-            ))}
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <Footer slot="footer" />
-</BaseLayout>
+        ))}
+        <label class={label}>
+          How can we help?
+          <textarea class={`${input} h-[7.5rem] py-3`} name="message" required></textarea>
+        </label>
+        <button type="submit" class="button bg-ink text-white">Send enquiry</button>
+      </form>
+    </section>
+    <section aria-labelledby="reach-title" class="flex flex-col gap-3 text-[17px]">
+      <h2 id="reach-title" class="font-display text-[1.75rem] leading-[1.12]">Reach us directly</h2>
+      <address class="flex flex-col gap-3 not-italic">
+        <p>Phone: <a href={business.phoneHref} class="hover:underline">{business.phone}</a></p>
+        <p>Email: <a href={`mailto:${business.email}`} class="break-all hover:underline">{business.email}</a></p>
+        <p>Instagram: <a href={business.instagramUrl} class="hover:underline">{business.instagramHandle}</a></p>
+      </address>
+      <p>{business.hours}</p>
+      <p>{business.closed}</p>
+    </section>
+  </div>
+</PageLayout>

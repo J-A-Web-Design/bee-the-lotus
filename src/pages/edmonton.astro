@@ -1,0 +1,27 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import Steps from '../components/Steps.astro';
+import PagePhoto from '../components/PagePhoto.astro';
+---
+
+<PageLayout
+  title="Edmonton House Cleaners | BeeTheLotus"
+  description="Book BeeTheLotus in Edmonton. Pick your service and home size, pay online, then choose your time."
+>
+  <PageHero eyebrow="House cleaning in Edmonton" heading="A clean home in Edmonton, booked online" intro="Standard, Deep and Move In/Out cleaning. See your total before you pay." book />
+  <PagePhoto label="Photo of a recent Edmonton clean" />
+  <ServiceCards heading="Cleaning services in Edmonton" />
+  <section aria-labelledby="local-title" class="section-tight flex flex-col gap-4">
+    <h2 id="local-title" class="heading">Where we work in Edmonton</h2>
+    <p>[Neighbourhoods she actually serves]</p>
+    <p>[Local detail: travel fees, parking, common home types she cleans]</p>
+    <p>[Real review from an Edmonton client]</p>
+  </section>
+  <section aria-labelledby="nearby-title" class="section-tight flex flex-col gap-3">
+    <h2 id="nearby-title" class="heading">Nearby areas</h2>
+    <p class="text-lg">St. Albert, Sherwood Park, Spruce Grove, Leduc and Beaumont</p>
+  </section>
+  <Steps />
+</PageLayout>

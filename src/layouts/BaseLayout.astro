@@ -1,117 +1,48 @@
 ---
-/**
- * Base layout — wraps every page.
- *
- * Astro 6 features used:
- *  • <Font />         — built-in font optimizer from astro.config.mjs fonts array
- *  • <ClientRouter /> — client-side navigation with CSS transition animations
- */
 import '../styles/global.css';
 import { Font } from 'astro:assets';
-import { ClientRouter } from 'astro:transitions';
-import { brand } from '../config/brand';
-import { client } from '../data/client';
-import { DEFAULT_SHARE_IMAGE } from '../lib/schema';
+import { business } from '../data/site';
 
 interface Props {
-  title?: string;
-  description?: string;
-  /** Absolute URL of the share image for this page. */
-  image?: string;
-  imageAlt?: string;
-  schema?: Record<string, unknown>;
+  title: string;
+  description: string;
   noindex?: boolean;
 }
 
-const {
-  title = brand.name,
-  description = brand.description,
-  image = DEFAULT_SHARE_IMAGE,
-  imageAlt = brand.seo.imageAlt,
-  schema,
-  noindex = false,
-} = Astro.props;
-
-const pageTitle = title.includes(brand.name) ? title : `${title} | ${brand.name}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og-image.png', Astro.site).href;
 ---
 
-<html lang={brand.locale.split('_')[0]} class="scroll-smooth">
+<!doctype html>
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-
-    <link rel="canonical" href={canonicalURL} />
-    <title>{pageTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={brand.seo.keywords.join(', ')} />
-    <meta name="author" content={brand.name} />
-    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-    <meta name="theme-color" content={brand.colors.primary} />
+    <meta name="theme-color" content="#ffc62a" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
-    <!-- Local SEO -->
-    <meta name="geo.region"    content={brand.seo.region} />
-    <meta name="geo.placename" content={brand.seo.placename} />
-
-    <!-- Open Graph -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:site_name"   content={brand.name} />
-    <meta property="og:url"         content={canonicalURL} />
-    <meta property="og:title"       content={pageTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image"       content={image} />
-    <meta property="og:image:alt"   content={imageAlt} />
-    <meta property="og:locale"      content={brand.locale} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="BeeTheLotus house cleaning in Edmonton and Calgary" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content={pageTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image"       content={image} />
-    <meta name="twitter:image:alt"   content={imageAlt} />
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-
-    <!-- Fonts -->
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-body"    preload />
-
-    <!-- JSON-LD Structured Data -->
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    )}
-
-    <!-- FOUC prevention for dark mode -->
-    <script is:inline>
-      (function(){
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark-mode');
-        }
-      })();
-    </script>
-
+    <Font cssVariable="--font-gloock" preload />
+    <Font cssVariable="--font-karla" preload />
     <slot name="head" />
-    <ClientRouter />
   </head>
-
-  <body class="bg-background text-text font-body antialiased">
-    <a
-      class="sr-only focus:not-sr-only focus:absolute focus:z-[99999] focus:bg-primary focus:text-primary-fg focus:px-4 focus:py-2 focus:rounded-md"
-      href="#main"
-    >
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
       Skip to main content
     </a>
-
-    <slot name="header" />
-
-    <main id="main">
-      <slot />
-    </main>
-
-    <slot name="footer" />
+    <slot />
   </body>
 </html>

@@ -1,0 +1,29 @@
+---
+import { townPages } from '../data/site';
+
+interface Props {
+  names: string[];
+  tall?: boolean;
+}
+
+const { names, tall = false } = Astro.props;
+---
+
+<ul class="grid gap-4 lg:grid-cols-3 lg:gap-6">
+  {names.map((name) => {
+    const href = townPages[name];
+    const Card = href ? 'a' : 'div';
+    return (
+      <li class="flex">
+        <Card href={href} class="flex w-full flex-col overflow-hidden rounded-[1.25rem] bg-cream">
+          {/* Photo slot */}
+          <span class:list={['flex h-40 items-center justify-center bg-sand text-sm font-bold', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]']} aria-hidden="true">[Photo of {name}]</span>
+          <div class="flex flex-col gap-1.5 px-5 py-[1.125rem]">
+            <h3 class="subheading">{name}</h3>
+            <p class:list={['text-[15px] font-bold', href && 'underline']}>House cleaning in {name}</p>
+          </div>
+        </Card>
+      </li>
+    );
+  })}
+</ul>

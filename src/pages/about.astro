@@ -1,141 +1,42 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import Banner from "../components/Banner.astro";
-import CTA from "../components/CTA.astro";
-import { Image } from "astro:assets";
-import { brand } from "../config/brand";
-import { reader } from "../lib/keystatic";
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MeetCleaner from '../components/MeetCleaner.astro';
+import PhotoSlot from '../components/PhotoSlot.astro';
+import { business } from '../data/site';
 
-const about = await reader.singletons.about.read();
-
-const teamEntries = await reader.collections.teamMembers.all();
-const team = teamEntries.map(({ entry }) => ({
-  name: entry.name,
-  role: entry.role,
-  image: entry.image,
-  bio: entry.bio,
-}));
+const reasons = [
+  ['You see the price first', 'Choose your service and home size online and see your total.'],
+  ['You know what gets done', 'Every package has a room by room task list.'],
+  ['Vacuum your way', 'We can bring a clean vacuum for $25, or you supply your own.'],
+  ['[Insurance and guarantee]', '[Add only what she confirms]'],
+];
 ---
 
-<BaseLayout
-  title={`About Our Cleaning Team | ${brand.name}`}
-  description={`Meet ${brand.name}, a North Carolina natural cleaning company in Raleigh committed to non-toxic, eco-friendly cleaning and healthier homes.`}
-  image="https://ik.imagekit.io/boxhuwbys/natural-cleaning-crew-vacuuming.webp"
-  imageAlt="Natural Cleaning Crew cleaner vacuuming a gray upholstered cushion"
+<PageLayout
+  title="About | BeeTheLotus"
+  description="About BeeTheLotus, house cleaning in Edmonton with prices and task lists you can see before you book."
 >
-  <Header slot="header" />
-
-  <Banner title="About Us" />
-
-  <section class="pt-section pb-4">
-    <div
-      class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14"
-    >
-      <div class="space-y-5">
-        <span class="text-topper font-bold uppercase tracking-widest text-text">
-          {about?.introTopper}
-        </span>
-
-        <h2 class="font-heading text-h2 font-bold uppercase text-green-800">
-          {about?.introHeading}
-        </h2>
-
-        <p class="text-text-muted leading-relaxed">
-          {about?.introBody}
-        </p>
-      </div>
-
-      <div class="overflow-hidden rounded-lg shadow-lg">
-        <Image
-          src="https://ik.imagekit.io/boxhuwbys/natural-cleaning-crew-vacuuming.webp"
-          alt="Natural Cleaning Crew cleaner vacuuming a gray upholstered cushion"
-          width={700}
-          height={500}
-          loading="lazy"
-          class="size-full object-cover"
-        />
-      </div>
-    </div>
+  <PageHero eyebrow="About BeeTheLotus" heading={business.tagline} intro="[One or two lines on who Kendra is and where she is based]" />
+  <section aria-labelledby="who-title" class="flex flex-col gap-3 px-6 py-8 lg:px-20 lg:py-16">
+    <h2 id="who-title" class="heading">Who we clean for</h2>
+    <p class="text-lg">Cleaning tailored to your home, for homeowners, families, tenants, landlords and busy professionals.</p>
   </section>
-
-  <!-- Story -->
-  <section class="py-section">
-    <div
-      class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14"
-    >
-      <div class="overflow-hidden rounded-lg shadow-lg">
-        <Image
-          src="https://ik.imagekit.io/boxhuwbys/natural-cleaning-crew-spray.webp"
-          alt="Gloved hands wiping down a desk with a natural cleaning spray"
-          width={700}
-          height={500}
-          loading="lazy"
-          class="size-full object-cover"
-        />
-      </div>
-      <div class="space-y-5">
-        <span class="text-topper font-bold uppercase tracking-widest text-text"
-          >{about?.storyTopper}</span
-        >
-        <h2 class="font-heading text-h2 font-bold uppercase text-green-800">
-          {about?.storyHeading}
-        </h2>
-        {about?.storyBody.map((paragraph) => (
-          <p class="text-text-muted leading-relaxed">{paragraph}</p>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Team -->
-  <section class="bg-surface py-section">
-  <div class="mx-auto max-w-site px-4 sm:px-6">
-    <div class="mx-auto mb-10 max-w-2xl text-center">
-      <span class="text-topper font-bold uppercase tracking-widest text-text">
-        Our Team
-      </span>
-      <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-green-800">
-        Meet the crew
-      </h2>
-    </div>
-
-    <div class="mx-auto grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2">
-      {
-        team.map(({ name, role, image, bio }) => (
-          <div class="overflow-hidden rounded-lg bg-background shadow-sm">
-            
-            <Image
-              src={image}
-              alt={`${name}, ${role} at Natural Cleaning Crew`}
-              width={400}
-              height={400}
-              loading="lazy"
-              class="aspect-square w-full object-cover"
-            />
-
-            <div class="p-5 space-y-3">
-              <div>
-                <h3 class="font-heading text-lg font-semibold text-text">
-                  {name}
-                </h3>
-                <p class="text-sm text-text-muted">{role}</p>
-              </div>
-
-              <p class="text-sm leading-relaxed text-text-muted">
-                {bio}
-              </p>
-            </div>
-
-          </div>
-        ))
-      }
-    </div>
+  <MeetCleaner />
+  <div class="grid gap-4 px-6 py-8 lg:grid-cols-3 lg:px-20 lg:py-16">
+    {['Photo of the team', 'Photo of supplies', 'Photo of a finished room'].map((label) => (
+      <PhotoSlot label={label} class="h-[12.5rem] lg:h-[18.75rem]" />
+    ))}
   </div>
-</section>
-
-  <CTA />
-
-  <Footer slot="footer" />
-</BaseLayout>
+  <section aria-labelledby="why-title" class="flex flex-col gap-6 bg-cream px-6 py-12 lg:p-20">
+    <h2 id="why-title" class="heading">Why book BeeTheLotus</h2>
+    <ul class="flex flex-col gap-6">
+      {reasons.map(([name, text]) => (
+        <li class="grid gap-2 lg:grid-cols-2 lg:gap-12">
+          <h3 class="font-display text-[1.375rem] leading-[1.12]">{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</PageLayout>

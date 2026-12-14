@@ -1,0 +1,11 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+
+interface Props {
+  label: string;
+}
+---
+
+<div class="px-6 py-6 lg:px-20 lg:py-12">
+  <PhotoSlot label={Astro.props.label} class="h-[13.75rem] lg:h-[27.5rem]" />
+</div>

@@ -1,0 +1,54 @@
+---
+import PageLayout from './PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Steps from '../components/Steps.astro';
+import PagePhoto from '../components/PagePhoto.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import { addOns, rooms, services, type ServiceKey } from '../data/services';
+import { serviceFaqs } from '../data/faqs';
+
+interface Props {
+  service: ServiceKey;
+}
+
+const service = services[Astro.props.service];
+---
+
+<PageLayout title={service.title} description={service.description}>
+  <PageHero eyebrow={service.eyebrow} heading={service.heading} intro={service.intro} book />
+  <PagePhoto label={service.photo} />
+
+  <section aria-labelledby="included-title" class="section flex flex-col gap-6">
+    <h2 id="included-title" class="heading">What is included</h2>
+    <article class="flex flex-col gap-[1.125rem] rounded-[1.25rem] bg-cream p-[1.375rem] lg:p-8">
+      <header class="flex flex-col gap-1.5">
+        <h3 class="font-display text-[1.625rem] leading-[1.12]">{service.name}</h3>
+        <p>{service.included}</p>
+      </header>
+      <div class="grid gap-6 lg:grid-cols-3">
+        {rooms.map((room, i) => (
+          <section class="flex flex-col gap-1.5">
+            <h4 class="font-bold">{room}</h4>
+            <ul class="list-disc pl-6">
+              {service.tasks[i].map((task) => <li>{task}</li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </article>
+  </section>
+
+  <BeforeAfter pairs={service.pairs} />
+
+  <section aria-labelledby="addons-title" class="section-tight flex flex-col gap-4">
+    <h2 id="addons-title" class="heading">Add-ons</h2>
+    <ul class="list-disc pl-6">
+      {addOns.map((addOn) => <li>{addOn}</li>)}
+    </ul>
+    <p class="text-sm">Prices in CAD, before GST.</p>
+  </section>
+
+  <Faq heading="Common questions" items={serviceFaqs} />
+  <Steps />
+</PageLayout>

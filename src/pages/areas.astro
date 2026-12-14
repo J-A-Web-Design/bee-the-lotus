@@ -1,0 +1,17 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import TownCards from '../components/TownCards.astro';
+import { towns } from '../data/site';
+---
+
+<PageLayout
+  title="Areas We Clean | BeeTheLotus"
+  description="BeeTheLotus house cleaning is based around Edmonton, with cleaning in nearby towns and Calgary."
+>
+  <PageHero eyebrow="Service areas" heading="Where we clean" intro="Based around Edmonton, with cleaning in nearby towns and Calgary. [Confirm with Kendra]" />
+  <section aria-labelledby="towns-title" class="flex flex-col gap-6 px-6 py-12 lg:p-20">
+    <h2 id="towns-title" class="heading">Find your town</h2>
+    <TownCards names={towns} />
+  </section>
+</PageLayout>

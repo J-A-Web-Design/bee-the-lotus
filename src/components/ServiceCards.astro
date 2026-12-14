@@ -1,0 +1,31 @@
+---
+import arrow from '../assets/figma/arrow.svg?url';
+import { otherServices, services } from '../data/services';
+
+interface Props {
+  heading: string;
+  class?: string;
+  all?: boolean;
+}
+
+const { heading, class: className, all = false } = Astro.props;
+const cards = [...Object.values(services), ...(all ? otherServices : [])];
+---
+
+<section aria-labelledby="services-title" class:list={['section flex flex-col gap-8', className]}>
+  <h2 id="services-title" class="heading">{heading}</h2>
+  <ul class="grid gap-5 lg:grid-cols-3">
+    {cards.map((service) => (
+      <li class="flex">
+        <a href={service.href} class="flex w-full flex-col gap-3.5 rounded-[1.75rem] border-[1.5px] border-honey bg-white px-7 pt-7 pb-8">
+          <span class="flex items-start justify-between">
+            <img src={service.art} alt="" width="140" height="120" />
+            <img src={arrow} alt="" width="48" height="48" />
+          </span>
+          <h3 class="font-display text-[1.625rem] leading-[1.12]">{service.name}</h3>
+          <p>{service.card}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

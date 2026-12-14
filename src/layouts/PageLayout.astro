@@ -1,0 +1,26 @@
+---
+// Header, main, closing call to action and footer shared by every page
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  cta?: boolean;
+}
+
+const { cta = true, ...meta } = Astro.props;
+---
+
+<BaseLayout {...meta}>
+  <slot name="head" slot="head" />
+  <Header />
+  <main id="main">
+    <slot />
+    {cta && <ClosingCta />}
+  </main>
+  <Footer />
+</BaseLayout>
