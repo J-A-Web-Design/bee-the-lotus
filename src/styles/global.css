@@ -69,12 +69,43 @@
   .button { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-center font-bold; }
 }
 
-/* Button hover states. Outside the layers so they win over the background utilities.
-   Only on devices that can hover, so a tap on a phone does not leave a button stuck. */
-.button { transition: background-color 0.15s ease; }
+/* Hover, focus and tap states. Outside the layers so they win over the background utilities.
+   Hover only applies on devices that can hover, so a tap on a phone does not leave it stuck. */
+.button, .card-link, .faq-question { -webkit-tap-highlight-color: transparent; }
+
 @media (hover: hover) {
   .button.bg-honey:hover { background-color: var(--color-honey-deep); }
   .button.bg-ink:hover { background-color: var(--color-ink-soft); }
-  .button.border-ink:hover { background-color: rgb(18 18 18 / 0.1); }
+  .button.bg-white:hover { background-color: var(--color-cream); }
+  .card-link:hover { box-shadow: 0 6px 18px rgb(18 18 18 / 0.14); }
+  .faq-question:hover { background-color: rgb(255 198 42 / 0.18); }
 }
-.button:active { translate: 0 1px; }
+
+/* Keyboard focus. The default ring takes the text colour, which can vanish against the page */
+.button:focus-visible, .card-link:focus-visible { outline-color: var(--color-ink); }
+header .button:focus-visible, .mobile-menu .button:focus-visible { outline-color: var(--color-honey); }
+.card-link:focus-visible { box-shadow: 0 6px 18px rgb(18 18 18 / 0.14); }
+
+.button.bg-honey:active { background-color: var(--color-honey-deep); }
+.button.bg-ink:active { background-color: var(--color-ink-soft); }
+.button.bg-white:active { background-color: var(--color-cream); }
+.faq-question:active { background-color: rgb(255 198 42 / 0.3); }
+.card-link:active { box-shadow: 0 2px 8px rgb(18 18 18 / 0.18); }
+
+/* Movement and easing only for people who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .button, .faq-question { transition: background-color 0.15s ease, translate 0.15s ease; }
+  .card-link { transition: box-shadow 0.2s ease, translate 0.2s ease, scale 0.1s ease; }
+  .button:active { translate: 0 1px; }
+  @media (hover: hover) {
+    .card-link:hover { translate: 0 -2px; }
+  }
+  .card-link:active { scale: 0.99; }
+}
+
+/* On phones the photo leads and the hero below it is white, as in the design */
+@media (width < 64rem) {
+  .photo-first { display: flex; flex-direction: column; }
+  .photo-first > div { order: -1; }
+  .photo-first > section { background-color: var(--color-white); padding-top: 0.5rem; }
+}

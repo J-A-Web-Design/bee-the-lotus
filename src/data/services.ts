@@ -4,6 +4,20 @@ import moveArt from '../assets/figma/move.svg?url';
 import houseArt from '../assets/figma/house.svg?url';
 import residentialArt from '../assets/figma/residential.svg?url';
 import bathroomArt from '../assets/figma/bathroom.svg?url';
+import livingIcon from '../assets/figma/room-living.svg?url';
+import kitchenRoomIcon from '../assets/figma/room-kitchen.svg?url';
+import bathIcon from '../assets/figma/room-bath.svg?url';
+import basement from '../assets/figma/addons/basement.svg?url';
+import kitchen from '../assets/figma/addons/kitchen.svg?url';
+import cabinets from '../assets/figma/addons/cabinets.svg?url';
+import fridge from '../assets/figma/addons/fridge.svg?url';
+import oven from '../assets/figma/addons/oven.svg?url';
+import windows from '../assets/figma/addons/windows.svg?url';
+import blinds from '../assets/figma/addons/blinds.svg?url';
+import dishwasher from '../assets/figma/addons/dishwasher.svg?url';
+import sheets from '../assets/figma/addons/sheets.svg?url';
+import laundry from '../assets/figma/addons/laundry.svg?url';
+import pets from '../assets/figma/addons/pets.svg?url';
 
 export const services = {
   standard: {
@@ -37,7 +51,7 @@ export const services = {
     intro: 'Everything in a Standard clean, plus baseboards, doors, cabinet exteriors and more.',
     photo: 'Photo of a deep clean',
     pairs: ['Bathtub', 'Toilet'],
-    included: 'All Standard tasks, plus baseboards, cabinet exteriors and more.',
+    included: 'Everything in a [Standard clean](/standard-cleaning/), plus:',
     tasks: [
       ['Clean baseboards', 'Clean doors', 'Clean under light furniture', 'Wipe window sills', 'Wipe door frames'],
       ['Clean baseboards', 'Wipe exterior cabinets', 'Wipe and clean backsplash'],
@@ -56,7 +70,8 @@ export const services = {
     intro: 'Everything in a Deep clean, plus walls and vents.',
     photo: 'Photo of an empty home after cleaning',
     pairs: ['Bathroom sink', 'Bathtub'],
-    included: 'All Deep tasks, plus walls and vents. Inside fridge and inside oven are add-ons when booking.',
+    included: 'Everything in a [Deep clean](/deep-cleaning/), plus:',
+    note: 'Inside fridge and inside oven are add-ons when booking.',
     tasks: [
       ['Spot clean walls', 'Clean and wipe vents', 'Wipe fans'],
       ['Spot clean walls', 'Clean behind appliances', 'Clean range hood', 'Clean and wipe vents'],
@@ -74,10 +89,22 @@ export const otherServices = [
 
 export type ServiceKey = keyof typeof services;
 
-export const rooms = ['Bedroom and living areas', 'Kitchen areas', 'Bathroom areas'];
+export const rooms = [
+  { name: 'Bedroom and living areas', icon: livingIcon },
+  { name: 'Kitchen areas', icon: kitchenRoomIcon },
+  { name: 'Bathroom areas', icon: bathIcon },
+];
 
 export const addOns = [
-  'Basement area: $40', 'Extra kitchen: $60 each', 'Inside cabinets: $40', 'Inside fridge: $30 each',
-  'Inside oven: $30 each', 'Windows and tracks: $40 to $100', 'Blinds: $8 per window', 'Load dishwasher: $15',
-  'Change bed sheets: $30', 'Laundry: $30 per load', 'Pets in home: $25',
+  { name: 'Basement area', price: '$40', icon: basement },
+  { name: 'Extra kitchen', price: '$60 each', icon: kitchen },
+  { name: 'Inside cabinets', price: '$40', icon: cabinets },
+  { name: 'Inside fridge', price: '$30 each', icon: fridge },
+  { name: 'Inside oven', price: '$30 each', icon: oven },
+  { name: 'Windows and tracks', price: '$40 to $100', icon: windows },
+  { name: 'Blinds', price: '$8 per window', icon: blinds },
+  { name: 'Load dishwasher', price: '$15', icon: dishwasher },
+  { name: 'Change bed sheets', price: '$30', icon: sheets },
+  { name: 'Laundry', price: '$30 per load', icon: laundry },
+  { name: 'Pets in home', price: '$25', icon: pets },
 ];

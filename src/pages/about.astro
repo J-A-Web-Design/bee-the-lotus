@@ -5,6 +5,7 @@ import MeetCleaner from '../components/MeetCleaner.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
 import Cta from '../components/Cta.astro';
 import { business } from '../data/site';
+import { photo } from '../data/images';
 
 const reasons = [
   ['You see the price first', 'Choose your service and home size online and see your total.'],
@@ -27,8 +28,8 @@ const reasons = [
   <MeetCleaner />
   <div class="flex flex-col gap-8 px-6 py-8 lg:px-20 lg:py-16">
     <div class="grid gap-4 lg:grid-cols-3">
-    {['Photo of the team', 'Photo of supplies', 'Photo of a finished room'].map((label) => (
-      <PhotoSlot label={label} class="h-[12.5rem] lg:h-[18.75rem]" />
+    {[['Photo of the team', 'aboutTeam'], ['Photo of supplies', 'aboutSupplies'], ['Photo of a finished room', 'aboutRoom']].map(([label, slot]) => (
+      <PhotoSlot label={label} photo={photo(slot)} class="h-[12.5rem] lg:h-[18.75rem]" />
     ))}
     </div>
     <Cta />

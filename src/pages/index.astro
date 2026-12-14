@@ -63,9 +63,9 @@ const schema = {
 
   <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:flex-row lg:gap-10 lg:px-20 lg:py-10">
     <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5">
-      <h1 id="page-title" class="text-sm font-bold">House cleaning in Edmonton and Calgary</h1>
+      <h1 id="page-title" class="font-bold">House cleaning in Edmonton and Calgary</h1>
       <p class="font-display text-[2.75rem] leading-[1.08] lg:max-w-[33rem] lg:text-[4.5rem]">{business.tagline}</p>
-      <p class="text-lg">We offer <a href="/standard-cleaning/" class="link">standard cleaning</a>, <a href="/deep-cleaning/" class="link">deep cleaning</a> and <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a>. See your price online, then book.</p>
+      <p class="text-lg">We offer standard cleaning, deep cleaning and move in and move out cleaning. See your price online, then book.</p>
       <Cta variant="hero" />
       <p class="flex items-center gap-2.5">
         <img src={stars} alt="Rated 4.6 out of 5" width="120" height="24" />
@@ -135,5 +135,5 @@ const schema = {
     <a href="/areas/" class="button self-center bg-ink text-white">See all areas we serve</a>
   </section>
 
-  <Faq heading="Frequently asked questions" items={faqs} more={{ href: '/faq/', label: 'See all questions' }} cream />
+  <Faq heading="Frequently asked questions" items={faqs} more={{ href: '/faq/', label: 'See all questions' }} cream markup />
 </PageLayout>

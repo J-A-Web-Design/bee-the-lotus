@@ -51,14 +51,14 @@ const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
       </form>
     </section>
     <section aria-labelledby="reach-title" class="flex flex-col gap-3">
-      <Cta class="mb-6 lg:order-last lg:mt-5 lg:mb-0" />
+      <Cta onPhones class="mb-6 lg:order-last lg:mt-5 lg:mb-0" />
       <h2 id="reach-title" class="font-display text-[1.75rem] leading-[1.12]">Contact information</h2>
       <ul class="flex flex-col gap-3">
         {details.map((detail) => {
           const Tag = detail.href ? 'a' : 'div';
           return (
             <li>
-              <Tag href={detail.href} class="flex items-start gap-4 rounded-[0.875rem] bg-cream px-5 py-[1.125rem] leading-normal">
+              <Tag href={detail.href} class:list={[detail.href && 'card-link', 'flex items-start gap-4 rounded-[0.875rem] bg-cream px-5 py-[1.125rem] leading-normal']}>
                 <span class="flex size-11 flex-none items-center justify-center rounded-[0.625rem] bg-honey">
                   <img src={detail.icon} alt="" width="24" height="24" />
                 </span>

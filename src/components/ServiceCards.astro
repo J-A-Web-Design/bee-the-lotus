@@ -17,7 +17,7 @@ const cards = [...Object.values(services), ...(all ? otherServices : [])];
   <ul class="grid gap-5 lg:grid-cols-3">
     {cards.map((service) => (
       <li class="flex">
-        <a href={service.href} class="flex w-full flex-col gap-3.5 rounded-[1.75rem] border-[1.5px] border-honey bg-white px-7 pt-7 pb-8 transition-colors hover:border-ink">
+        <a href={service.href} class="card-link flex w-full flex-col gap-3.5 rounded-[1.75rem] border-[1.5px] border-honey bg-white px-7 pt-7 pb-8">
           <span class="flex items-start justify-between">
             <img src={service.art} alt="" width="140" height="120" />
             <img src={arrow} alt="" width="48" height="48" />

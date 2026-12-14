@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { business } from '../data/site';
+import { UPDATED } from '../data/updated.mjs';
 
 interface Props {
   title: string;
@@ -12,6 +13,7 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = new URL('/og-image.png', Astro.site).href;
+const webPage = { '@context': 'https://schema.org', '@type': 'WebPage', url: canonical, name: title, description, dateModified: UPDATED };
 ---
 
 <!doctype html>
@@ -33,6 +35,8 @@ const shareImage = new URL('/og-image.png', Astro.site).href;
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:alt" content="BeeTheLotus house cleaning in Edmonton and Calgary" />
     <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <meta property="og:updated_time" content={UPDATED} />}
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(webPage)} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-fraunces" preload />

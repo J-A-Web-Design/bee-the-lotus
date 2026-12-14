@@ -15,8 +15,9 @@ const { eyebrow, heading, intro, book = false, bee = true } = Astro.props;
 
 <section aria-labelledby="page-title" class:list={['relative flex flex-col items-start bg-cream px-6 py-12 lg:px-20', book ? 'gap-5 lg:py-[5.5rem]' : 'gap-4 lg:py-20']}>
   {bee && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
-  <h1 id="page-title" class="text-sm font-bold">{eyebrow}</h1>
+  <h1 id="page-title" class="font-bold">{eyebrow}</h1>
   <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
   <p class="text-lg"><slot>{intro}</slot></p>
   {book && <Cta variant="buttons" />}
+  <slot name="actions" />
 </section>

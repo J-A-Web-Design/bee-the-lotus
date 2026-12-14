@@ -6,6 +6,7 @@ import Steps from '../components/Steps.astro';
 import PagePhoto from '../components/PagePhoto.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Cta from '../components/Cta.astro';
+import check from '../assets/figma/check.svg?url';
 import { addOns, rooms, services, type ServiceKey } from '../data/services';
 import { serviceFaqs } from '../data/faqs';
 
@@ -14,33 +15,42 @@ interface Props {
 }
 
 const service = services[Astro.props.service];
+// Splits into [text, linkText, href, text]
+const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
 ---
 
 <PageLayout title={service.title} description={service.description}>
-  <PageHero eyebrow={service.eyebrow} heading={service.heading} intro={service.intro} book />
-  <PagePhoto label={service.photo} />
+  {/* The photo leads on phones, as in the design */}
+  <div class="photo-first">
+    <PageHero eyebrow={service.eyebrow} heading={service.heading} intro={service.intro} book />
+    <PagePhoto label={service.photo} image={Astro.props.service} />
+  </div>
 
-  <section aria-labelledby="included-title" class="section flex flex-col gap-6 bg-cream">
+  <section aria-labelledby="included-title" class="flex flex-col gap-5 bg-cream px-6 py-10 lg:px-20 lg:py-16">
     <h2 id="included-title" class="heading">What is included</h2>
-    <article class="flex flex-col gap-[1.125rem] rounded-[1.25rem] bg-white p-[1.375rem] lg:p-8">
-      <header class="flex flex-col gap-1.5">
-        <h3 class="font-display text-[1.625rem] leading-[1.12]">{service.name}</h3>
-        <p>{service.included}</p>
-      </header>
-      <div class="grid gap-6 lg:grid-cols-3">
-        {rooms.map((room, i) => (
-          <section class="flex flex-col gap-1.5">
-            <h4 class="font-bold">{room}</h4>
-            <ul class="list-disc pl-6">
-              {service.tasks[i].map((task) => <li>{task}</li>)}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </article>
+    <p class:list={['text-lg', included.length > 1 && 'font-bold']}>{included.map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? <a href={all[i + 1]} class="link">{part}</a> : null))}</p>
+    <div class="grid gap-4 lg:grid-cols-3">
+      {rooms.map((room, i) => (
+        <article class="flex flex-col items-start gap-3 rounded-2xl bg-white p-6">
+          <span class="flex size-11 items-center justify-center rounded-[0.625rem] bg-honey">
+            <img src={room.icon} alt="" width="24" height="24" />
+          </span>
+          <h3 class="font-display text-[1.375rem] leading-[1.15]">{room.name}</h3>
+          <ul class="flex flex-col gap-3">
+            {service.tasks[i].map((task) => (
+              <li class="flex items-start gap-2.5">
+                <img src={check} alt="" width="18" height="22" class="flex-none" />
+                {task}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    {'note' in service && <p class="text-sm">{service.note}</p>}
     {Astro.props.service === 'standard' && <p>For more than upkeep, <a href="/deep-cleaning/" class="link">deep cleaning</a> adds baseboards and cabinet exteriors, and <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a> adds walls and vents. All three are part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
-    {Astro.props.service === 'deep' && <p>For regular upkeep, choose <a href="/standard-cleaning/" class="link">standard cleaning</a>. For an empty home, <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a> adds walls and vents. All three are part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
-    {Astro.props.service === 'move' && <p>If you are staying put, <a href="/standard-cleaning/" class="link">standard cleaning</a> covers regular upkeep and <a href="/deep-cleaning/" class="link">deep cleaning</a> resets the whole home. All three are part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
+    {Astro.props.service === 'deep' && <p>For an empty home, <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a> adds walls and vents. It is all part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
+    {Astro.props.service === 'move' && <p>If you are staying put, <a href="/standard-cleaning/" class="link">standard cleaning</a> covers regular upkeep. It is all part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
     <Cta class="mt-2" />
   </section>
 
@@ -48,10 +58,18 @@ const service = services[Astro.props.service];
     <Cta class="mt-2" />
   </BeforeAfter>
 
-  <section aria-labelledby="addons-title" class="section-tight flex flex-col gap-4 bg-cream">
+  <section aria-labelledby="addons-title" class="flex flex-col gap-5 bg-cream px-6 py-10 lg:px-20 lg:py-16">
     <h2 id="addons-title" class="heading">Add-ons</h2>
-    <ul class="list-disc pl-6">
-      {addOns.map((addOn) => <li>{addOn}</li>)}
+    <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      {addOns.map((addOn) => (
+        <li class="flex flex-col items-start gap-2 rounded-[0.875rem] bg-white p-3.5 lg:p-5">
+          <span class="flex size-10 items-center justify-center rounded-[0.625rem] bg-honey">
+            <img src={addOn.icon} alt="" width="24" height="24" />
+          </span>
+          <span>{addOn.name}</span>
+          <span class="text-xl font-bold">{addOn.price}</span>
+        </li>
+      ))}
     </ul>
     <p class="text-sm">Prices in CAD, before GST.</p>
     <p>The <a href="/faq/" class="link">house cleaning FAQ</a> covers what is not included. For anything else, <a href="/contact/" class="link">send us your question</a>.</p>

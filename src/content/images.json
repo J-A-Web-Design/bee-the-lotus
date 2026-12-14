@@ -1,0 +1,45 @@
+{
+  "logo": {},
+  "hero": {
+    "src": "/src/assets/uploads/hero/src.png",
+    "alt": "Test alt text for the hero"
+  },
+  "bee": {},
+  "meet": {},
+  "services": {},
+  "edmonton": {},
+  "standard": {},
+  "deep": {},
+  "move": {},
+  "aboutTeam": {},
+  "aboutSupplies": {},
+  "aboutRoom": {},
+  "beforeAfter": {
+    "livingRoomBefore": {},
+    "livingRoomAfter": {},
+    "chairBefore": {},
+    "chairAfter": {},
+    "bathtubBefore": {},
+    "bathtubAfter": {},
+    "toiletBefore": {},
+    "toiletAfter": {},
+    "bathroomSinkBefore": {},
+    "bathroomSinkAfter": {}
+  },
+  "towns": {
+    "edmonton": {},
+    "sherwoodPark": {},
+    "stAlbert": {},
+    "spruceGrove": {},
+    "stonyPlain": {},
+    "leduc": {},
+    "devon": {},
+    "beaumont": {},
+    "mornville": {},
+    "fortSaskatchewan": {},
+    "gibbons": {},
+    "ardrossan": {},
+    "calgary": {},
+    "airdrie": {}
+  }
+}

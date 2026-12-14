@@ -1,6 +1,8 @@
 ---
 import BeeDoodle from './BeeDoodle.astro';
 import PhotoSlot from './PhotoSlot.astro';
+import { photo } from '../data/images';
+import { slotKey } from '../data/imageSlots';
 
 interface Props {
   pairs: string[];
@@ -22,7 +24,7 @@ const height = pairs.length > 2 ? 'h-[10.625rem] lg:h-[12.5rem]' : 'h-[10.625rem
         <div class="grid grid-cols-2 gap-2">
           {['Before', 'After'].map((stage) => (
             <figure class="flex flex-col gap-1.5">
-              <PhotoSlot label={`${stage}: ${pair.toLowerCase()}`} class={height} />
+              <PhotoSlot label={`${stage}: ${pair.toLowerCase()}`} photo={photo('beforeAfter', slotKey(`${pair} ${stage}`))} class={height} />
               <figcaption class="text-sm font-bold">{stage}</figcaption>
             </figure>
           ))}
