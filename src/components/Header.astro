@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import { photo } from '../data/images';
 import MobileMenu from './MobileMenu.astro';
+import ServicesMenu from './ServicesMenu.astro';
 import { BOOKING_URL, business } from '../data/site';
 
 const links = [
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services' },
-  { href: '/areas/', label: 'Areas' },
+  { href: '/areas/', label: 'Service Areas' },
   { href: '/contact/', label: 'Contact' },
 ];
 const logo = photo('logo');
@@ -25,9 +26,11 @@ const logo = photo('logo');
   <nav aria-label="Main" class="ml-auto">
     <ul class="flex items-center gap-8">
       {links.map((link) => (
-        <li class="hidden lg:block">
-          <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="text-[17px] font-bold hover:text-honey aria-[current=page]:text-honey focus-visible:outline-honey">{link.label}</a>
-        </li>
+        link.href === '/services/' ? <ServicesMenu /> : (
+          <li class="hidden lg:block">
+            <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined} class="flex h-11 items-center text-[17px] font-bold whitespace-nowrap hover:text-honey aria-[current=page]:text-honey focus-visible:outline-honey">{link.label}</a>
+          </li>
+        )
       ))}
       <li class="hidden md:block"><a href={BOOKING_URL} class="button bg-honey text-ink">Book now</a></li>
     </ul>

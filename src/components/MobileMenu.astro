@@ -6,8 +6,8 @@ import { services } from '../data/services';
 const path = Astro.url.pathname;
 const links = [
   { href: '/about/', label: 'About' },
-  { href: '/services/', label: 'Services', children: [{ href: '/services/', label: 'All services' }, ...Object.values(services).map((s) => ({ href: s.href, label: s.name }))] },
-  { href: '/areas/', label: 'Areas' },
+  { href: '/services/', label: 'Services', children: Object.values(services).map((s) => ({ href: s.href, label: s.name })) },
+  { href: '/areas/', label: 'Service Areas' },
   { href: '/contact/', label: 'Contact' },
 ];
 const row = 'flex h-13 w-full items-center justify-between rounded-xl border border-rule bg-white/5 px-4 text-xl font-bold hover:bg-white/10';
@@ -29,28 +29,21 @@ const row = 'flex h-13 w-full items-center justify-between rounded-xl border bor
       <ul class="mt-4 flex flex-col gap-2">
         {links.map((link) => (
           <li>
-            {link.children ? (
-              <details class="group" open={link.children.some((child) => child.href === path)}>
-                <summary class:list={[row, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden']}>
-                  {link.label}
-                  <svg class="group-open:rotate-90" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                </summary>
-                <ul class="mt-2 ml-2 flex flex-col gap-1">
-                  {link.children.map((child) => (
-                    <li>
-                      <a href={child.href} aria-current={path === child.href ? 'page' : undefined} class="flex h-10 items-center justify-between rounded-xl border border-rule bg-white/5 px-3 font-bold hover:bg-white/10 aria-[current=page]:text-honey">
-                        {child.label}
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ) : (
-              <a href={link.href} aria-current={path === link.href ? 'page' : undefined} class:list={[row, 'aria-[current=page]:text-honey']}>
-                {link.label}
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </a>
+            <a href={link.href} aria-current={path === link.href ? 'page' : undefined} class:list={[row, 'aria-[current=page]:text-honey']}>
+              {link.label}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </a>
+            {link.children && (
+              <ul class="mt-1 ml-4 flex flex-col gap-1">
+                {link.children.map((child) => (
+                  <li>
+                    <a href={child.href} aria-current={path === child.href ? 'page' : undefined} class="flex h-11 items-center justify-between rounded-xl border border-rule bg-white/5 px-3 font-bold hover:bg-white/10 aria-[current=page]:text-honey">
+                      {child.label}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
           </li>
         ))}

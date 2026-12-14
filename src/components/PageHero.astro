@@ -1,5 +1,6 @@
 ---
 import BeeDoodle from './BeeDoodle.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
 import Cta from './Cta.astro';
 import PhotoSlot from './PhotoSlot.astro';
 import type { Photo } from '../data/images';
@@ -23,6 +24,7 @@ const split = Boolean(photo || photoLabel);
 <section aria-labelledby="page-title" class:list={['relative flex flex-col bg-cream px-6 lg:px-20', split ? 'gap-6 pt-6 pb-12 lg:flex-row lg:items-center lg:gap-10' : 'py-12', book ? 'lg:py-[5.5rem]' : 'lg:py-20']}>
   {bee && !split && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
   <div class:list={['flex w-full min-w-0 flex-col items-start lg:flex-1', book ? 'gap-5' : 'gap-4']}>
+    <Breadcrumbs />
     <h1 id="page-title" class="font-bold">{eyebrow}</h1>
     <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
     {(intro || Astro.slots.has('default')) && <p class="text-lg"><slot>{intro}</slot></p>}
