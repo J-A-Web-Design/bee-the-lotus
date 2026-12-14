@@ -50,7 +50,7 @@ export const services = {
     heading: 'A detailed top to bottom reset',
     intro: 'Everything in a Standard clean, plus baseboards, doors, cabinet exteriors and more.',
     photo: 'Photo of a deep clean',
-    pairs: ['Bathtub', 'Toilet'],
+    pairs: ['Bathtub', 'Bathroom sink'],
     included: 'Everything in a [Standard clean](/standard-cleaning/), plus:',
     tasks: [
       ['Clean baseboards', 'Clean doors', 'Clean under light furniture', 'Wipe window sills', 'Wipe door frames'],

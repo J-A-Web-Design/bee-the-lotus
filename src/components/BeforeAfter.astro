@@ -7,25 +7,24 @@ import { slotKey } from '../data/imageSlots';
 interface Props {
   pairs: string[];
   bee?: boolean;
+  cream?: boolean;
 }
 
-const { pairs, bee = false } = Astro.props;
-// Two pairs on the service pages are shown taller than three on the home page
-const height = pairs.length > 2 ? 'h-[10.625rem] lg:h-[12.5rem]' : 'h-[10.625rem] lg:h-80';
+const { pairs, bee = false, cream = false } = Astro.props;
 ---
 
-<section aria-labelledby="before-after-title" class="relative flex flex-col gap-6 px-6 py-12 lg:p-20">
+<section aria-labelledby="before-after-title" class:list={['relative flex flex-col gap-6 px-6 py-12 lg:p-20', cream && 'bg-cream']}>
   {bee && <BeeDoodle class="top-1 right-2.5 w-[5.625rem] lg:top-6 lg:right-[5.625rem] lg:w-[11.25rem]" />}
   <h2 id="before-after-title" class="heading">Before and after</h2>
   <p class="text-lg">Real cleans by BeeTheLotus.</p>
-  <ul class:list={['grid gap-6', pairs.length > 2 ? 'lg:grid-cols-3' : 'lg:grid-cols-2']}>
+  <ul class="grid gap-6 lg:grid-cols-2">
     {pairs.map((pair) => (
       <li class="flex flex-col gap-2.5">
         <div class="grid grid-cols-2 gap-2">
           {['Before', 'After'].map((stage) => (
-            <figure class="flex flex-col gap-1.5">
-              <PhotoSlot label={`${stage}: ${pair.toLowerCase()}`} photo={photo('beforeAfter', slotKey(`${pair} ${stage}`))} class={height} />
-              <figcaption class="text-sm font-bold">{stage}</figcaption>
+            <figure class="relative">
+              <PhotoSlot label={`${stage}: ${pair.toLowerCase()}`} photo={photo('beforeAfter', slotKey(`${pair} ${stage}`))} class="aspect-square" />
+              <figcaption class:list={['absolute top-2 left-2 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase', stage === 'Before' ? 'bg-ink text-white' : 'bg-honey text-ink']}>{stage}</figcaption>
             </figure>
           ))}
         </div>

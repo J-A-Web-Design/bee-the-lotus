@@ -19,11 +19,14 @@ const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2
     <div class:list={[frame, 'flex items-center justify-center bg-sand px-2 text-center text-sm font-bold']}>[Photo: a bright, clean living room]</div>
   )}
   <div class="absolute bottom-0 left-0 w-[19.19%] lg:w-[24.07%]">
-    <img src={hexagon} alt="" width="130" height="150" class="w-full" />
     {bee ? (
-      <Image src={bee.src} alt={bee.alt || 'BeeTheLotus bee'} width={Math.min(260, bee.src.width)} class="absolute inset-[12%] size-[76%] object-contain" />
+      // The upload is the finished artwork, hexagon included
+      <Image src={bee.src} alt={bee.alt || 'BeeTheLotus bee'} width={Math.min(260, bee.src.width)} class="w-full" />
     ) : (
-      <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold lg:text-sm">[Her bee]</span>
+      <>
+        <img src={hexagon} alt="" width="130" height="150" class="w-full" />
+        <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold lg:text-sm">[Her bee]</span>
+      </>
     )}
   </div>
 </div>
