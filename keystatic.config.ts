@@ -30,7 +30,6 @@ export default config({
       schema: {
         logo: image('Logo'),
         hero: image('Home: large photo at the top'),
-        bee: image('Home: bee beside the top photo'),
         meet: image('Home and About: photo of Kendra or her team'),
         services: image('Services page: photo'),
         edmonton: image('Edmonton page: photo'),

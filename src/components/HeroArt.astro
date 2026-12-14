@@ -1,12 +1,11 @@
 ---
 // Hero photo with honeycomb accents. Positions are percentages of the Figma art board
-// (342x218 on phones, 540x496 on desktop). Photo and bee mascot are still to come.
+// (342x218 on phones, 540x496 on desktop). The photo is uploaded through /keystatic.
 import { Image } from 'astro:assets';
 import hexagon from '../assets/figma/hexagon.svg?url';
 import { photo } from '../data/images';
 
 const hero = photo('hero');
-const bee = photo('bee');
 const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2xl lg:left-[6.74%] lg:w-[86.52%]';
 ---
 
@@ -18,15 +17,4 @@ const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2
   ) : (
     <div class:list={[frame, 'flex items-center justify-center bg-sand px-2 text-center text-sm font-bold']}>[Photo: a bright, clean living room]</div>
   )}
-  <div class="absolute bottom-0 left-0 w-[19.19%] lg:w-[24.07%]">
-    {bee ? (
-      // The upload is the finished artwork, hexagon included
-      <Image src={bee.src} alt={bee.alt || 'BeeTheLotus bee'} width={Math.min(260, bee.src.width)} class="w-full" />
-    ) : (
-      <>
-        <img src={hexagon} alt="" width="130" height="150" class="w-full" />
-        <span class="absolute inset-0 flex items-center justify-center text-[9px] font-bold lg:text-sm">[Her bee]</span>
-      </>
-    )}
-  </div>
 </div>
