@@ -4,8 +4,8 @@
     "alt": ""
   },
   "hero": {
-    "src": "/src/assets/uploads/hero/src.png",
-    "alt": "Living room with a grey sofa, shelves of storage bins and a wall-mounted TV, with boxes waiting to be put away"
+    "src": "/src/assets/uploads/hero/src.webp",
+    "alt": "Bright, tidy living room with a grey sofa, wooden side tables and a knitted pouf"
   },
   "meet": {},
   "services": {},
@@ -73,5 +73,6 @@
     "ardrossan": {},
     "calgary": {},
     "airdrie": {}
-  }
+  },
+  "closing": {}
 }

@@ -11,9 +11,11 @@ interface Props {
   description: string;
   noindex?: boolean;
   cta?: boolean;
+  // The call and quote bar on phones. The booking page has its own.
+  bar?: boolean;
 }
 
-const { cta = true, ...meta } = Astro.props;
+const { cta = true, bar = true, ...meta } = Astro.props;
 ---
 
 <BaseLayout {...meta}>
@@ -24,5 +26,5 @@ const { cta = true, ...meta } = Astro.props;
     {cta && <Cta variant="closing" />}
   </main>
   <Footer />
-  <StickyBar />
+  {bar && <StickyBar />}
 </BaseLayout>

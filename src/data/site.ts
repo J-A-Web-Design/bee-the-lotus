@@ -1,4 +1,4 @@
-export const BOOKING_URL = 'https://beethelotusbookings.netlify.app/';
+export const BOOKING_URL = '/book/';
 export const REVIEWS_URL = 'https://share.google/sVXlxL0dktsAQWaQk';
 export const EHS_URL = 'https://www.yeghomeservices.ca/directory/beethelotus-residential-cleaning-services-edmonton/';
 

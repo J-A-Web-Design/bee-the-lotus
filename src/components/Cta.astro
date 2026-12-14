@@ -6,6 +6,8 @@
 // closing: the yellow banner that ends most pages
 // On phones the sticky bar already has "Get your quote", so the in-page ones are hidden there.
 import BeeDoodle from './BeeDoodle.astro';
+import PhotoSlot from './PhotoSlot.astro';
+import { photo } from '../data/images';
 import phone from '../assets/figma/phone.svg?url';
 import { BOOKING_URL, business } from '../data/site';
 
@@ -46,16 +48,19 @@ const secondary = 'button w-full bg-ink text-white sm:w-auto';
 )}
 
 {variant === 'closing' && (
-  <section data-cta aria-labelledby="cta-title" class="relative flex flex-col items-center gap-5 bg-honey px-6 py-14 text-center text-ink lg:py-[5.5rem]">
-    <BeeDoodle banner class="top-0.5 left-2 w-[5.0625rem] lg:top-6 lg:left-8 lg:w-32 xl:top-10 xl:left-[5.625rem] xl:w-[11.25rem]" />
-    <h2 id="cta-title" class="max-w-[50rem] font-display text-[2.125rem] leading-[1.12] lg:text-5xl">Ready for a clean home?</h2>
-    <p class="max-w-[40rem] text-lg">Get your price online in a few taps, whether you want a one-time deep clean or regular upkeep.</p>
-    <div class="flex flex-col items-center gap-4 sm:flex-row">
-      <a href={BOOKING_URL} class="button bg-ink text-[17px] text-white max-md:hidden">Get your quote</a>
-      <a href={business.phoneHref} class="button bg-white text-[17px] text-ink">
-        <img src={phone} alt="" width="20" height="20" />
-        Call {business.phone}
-      </a>
+  <section data-cta aria-labelledby="cta-title" class="relative flex flex-col items-center gap-5 bg-honey px-6 py-14 text-center text-ink lg:flex-row lg:gap-20 lg:px-20 lg:py-[5.5rem] lg:text-left">
+    <BeeDoodle banner class="top-0.5 left-2 w-[5.0625rem] lg:top-4 lg:right-5 lg:left-auto lg:w-[11.25rem]" />
+    <PhotoSlot label="Photo of Kendra at work" photo={photo('closing')} class="h-[13.75rem] w-full lg:h-80 lg:w-[41%] lg:flex-none" />
+    <div class="flex flex-col items-center gap-5 lg:items-start">
+      <h2 id="cta-title" class="font-display text-[2.125rem] leading-[1.12] lg:text-5xl">Ready for a clean home?</h2>
+      <p class="max-w-[36rem] text-lg">Get your price online in a few taps, whether you want a one-time deep clean or regular upkeep.</p>
+      <div class="flex flex-col items-center gap-4 sm:flex-row">
+        <a href={BOOKING_URL} class="button bg-ink text-[17px] text-white max-md:hidden">Get your quote</a>
+        <a href={business.phoneHref} class="button bg-white text-[17px] text-ink">
+          <img src={phone} alt="" width="20" height="20" />
+          Call {business.phone}
+        </a>
+      </div>
     </div>
   </section>
 )}

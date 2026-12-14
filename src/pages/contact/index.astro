@@ -32,7 +32,7 @@ const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
 >
   <PageHero eyebrow="Contact BeeTheLotus" heading="Ask us a question" intro="Ready to book? Get your price online. Otherwise send a note below." />
   <div class="grid items-start gap-8 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:p-20">
-    <section aria-labelledby="form-title" class="rounded-[1.25rem] bg-cream p-6">
+    <section aria-labelledby="form-title" class="card rounded-[1.25rem] bg-cream p-6">
       <h2 id="form-title" class="font-display text-[1.75rem] leading-[1.12]">Send an enquiry</h2>
       <form name="contact" method="POST" action="/contact/success/" data-netlify="true" netlify-honeypot="bot-field" class="mt-4 flex flex-col items-start gap-4">
         <input type="hidden" name="form-name" value="contact" />
@@ -58,7 +58,7 @@ const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
           const Tag = detail.href ? 'a' : 'div';
           return (
             <li>
-              <Tag href={detail.href} class:list={[detail.href && 'card-link', 'flex items-start gap-4 rounded-[0.875rem] bg-cream px-5 py-[1.125rem] leading-normal']}>
+              <Tag href={detail.href} class:list={[detail.href && 'card-link', 'card flex items-start gap-4 rounded-[0.875rem] bg-cream px-5 py-[1.125rem] leading-normal']}>
                 <span class="flex size-11 flex-none items-center justify-center rounded-[0.625rem] bg-honey">
                   <img src={detail.icon} alt="" width="24" height="24" />
                 </span>

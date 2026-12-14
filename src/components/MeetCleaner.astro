@@ -5,7 +5,7 @@ import { photo } from '../data/images';
 const meet = photo('meet');
 ---
 
-<section aria-labelledby="meet-title" class="section grid items-start gap-6 bg-cream lg:grid-cols-2 lg:gap-16">
+<section aria-labelledby="meet-title" class:list={['section grid items-start gap-6', !Astro.props.white && 'bg-cream', 'lg:grid-cols-2 lg:gap-16']}>
   {meet ? (
     <Image src={meet.src} alt={meet.alt || 'Real photo of Kendra or her team at work'} widths={[400, 800, 1200].filter((width) => width <= meet.src.width)} sizes="(min-width: 64rem) 50vw, 100vw" class="h-auto w-full rounded-lg" />
   ) : (

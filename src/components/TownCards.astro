@@ -20,7 +20,7 @@ const { names, tall = false } = Astro.props;
     const height = ['h-40', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]'];
     return (
       <li class="flex">
-        <Card href={href} class:list={[href && 'card-link', 'flex w-full flex-col overflow-hidden rounded-[1.25rem] bg-cream']}>
+        <Card href={href} class:list={[href && 'card-link', 'card flex w-full flex-col overflow-hidden rounded-[1.25rem] bg-cream']}>
           {picture ? (
             <Image src={picture.src} alt={picture.alt || `Photo of ${name}`} widths={[400, 800].filter((width) => width <= picture.src.width)} sizes="(min-width: 64rem) 33vw, 100vw" class:list={['w-full object-cover', height]} />
           ) : (

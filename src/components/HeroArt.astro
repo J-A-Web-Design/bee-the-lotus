@@ -1,19 +1,19 @@
 ---
-// Hero photo with honeycomb accents. Positions are percentages of the Figma art board
-// (342x218 on phones, 540x496 on desktop). The photo is uploaded through /keystatic.
+// Home hero photo with honeycomb accents. On desktop it fills the right half of the hero;
+// on phones it sits above the text. The photo is uploaded through /keystatic.
 import { Image } from 'astro:assets';
 import hexagon from '../assets/figma/hexagon.svg?url';
 import { photo } from '../data/images';
 
 const hero = photo('hero');
-const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2xl lg:left-[6.74%] lg:w-[86.52%]';
+const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2xl lg:inset-0 lg:size-full lg:rounded-none';
 ---
 
-<div class="relative order-first aspect-[342/218] w-full max-w-[33.75rem] flex-none lg:order-none lg:aspect-[540/496] lg:w-[46%]">
-  <img src={hexagon} alt="" width="104" height="120" class="absolute top-0 left-[79.5%] w-[20.5%] lg:left-[80.74%] lg:w-[19.26%]" />
-  <img src={hexagon} alt="" width="52" height="60" class="absolute -top-[0.45%] left-[68.3%] w-[10.23%] lg:left-[70.15%] lg:w-[9.63%]" />
+<div class="relative order-first aspect-[342/218] w-full max-w-[33.75rem] flex-none lg:order-none lg:aspect-auto lg:min-h-[36rem] lg:w-[48.5%] lg:max-w-none lg:self-stretch">
+  <img src={hexagon} alt="" width="104" height="120" class="absolute top-0 left-[79.5%] w-[20.5%] lg:top-7 lg:-left-15 lg:w-26" />
+  <img src={hexagon} alt="" width="52" height="60" class="absolute -top-[0.45%] left-[68.3%] w-[10.23%] lg:top-[9.375rem] lg:-left-6 lg:w-13" />
   {hero ? (
-    <Image src={hero.src} alt={hero.alt || 'Photo: a bright, clean living room'} widths={[...[400, 800].filter((width) => width < hero.src.width), Math.min(1200, hero.src.width)]} sizes="(min-width: 64rem) 40vw, 90vw" loading="eager" fetchpriority="high" class:list={[frame, 'object-cover']} />
+    <Image src={hero.src} alt={hero.alt || 'Photo: a bright, clean living room'} widths={[...[400, 800].filter((width) => width < hero.src.width), Math.min(1200, hero.src.width)]} sizes="(min-width: 64rem) 50vw, 90vw" loading="eager" fetchpriority="high" class:list={[frame, 'object-cover object-[50%_55%]']} />
   ) : (
     <div class:list={[frame, 'flex items-center justify-center bg-sand px-2 text-center text-sm font-bold']}>[Photo: a bright, clean living room]</div>
   )}

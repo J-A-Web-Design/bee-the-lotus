@@ -21,6 +21,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  /* Keeps in-page links clear of the sticky header */
+  html { scroll-padding-top: 5rem; }
   body { @apply bg-white font-body text-base leading-[1.45] text-ink antialiased; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
@@ -48,6 +50,9 @@
   /* Fraunces is only loaded in SemiBold, as in the design */
   .font-display { font-weight: 600; }
 
+  /* The soft lift under every card. Linked cards deepen it on hover. */
+  .card, .card-link { box-shadow: 0 2px 12px rgb(18 18 18 / 0.08); }
+
   /* Links inside body copy */
   .link { @apply underline underline-offset-2 decoration-1 hover:decoration-2; }
 
@@ -60,6 +65,16 @@
   body:has(:is(input, textarea):focus) .sticky-bar { display: none; }
   @media (width < 48rem) {
     html { scroll-padding-bottom: 5.5rem; }
+  }
+
+  /* Total and "View quote" bar on the booking page, with room left for it under the footer */
+  .quote-bar {
+    @apply fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-sand bg-white px-6 pt-3;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  @media (width < 64rem) {
+    html:has(.quote-bar) { scroll-padding-bottom: 6rem; }
+    body:has(.quote-bar) footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
   }
 
   .section { @apply px-6 py-12 lg:px-20 lg:py-[5.5rem]; }

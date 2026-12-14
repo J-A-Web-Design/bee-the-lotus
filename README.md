@@ -1,7 +1,7 @@
 # BeeTheLotus
 
 Website for BeeTheLotus house cleaning, built with Astro and Tailwind from the Figma file
-https://www.figma.com/design/wrw0LtkQaQKNHIStJTmJSv. Booking happens at https://beethelotusbookings.netlify.app/.
+https://www.figma.com/design/wrw0LtkQaQKNHIStJTmJSv. Quotes and booking are on the `/book/` page.
 
 ```
 pnpm install
@@ -11,6 +11,7 @@ pnpm build
 
 - Contact details, towns and links: `src/data/site.ts`
 - Service pages, task lists and add-on prices: `src/data/services.ts`
+- Quote prices and settings: `src/data/quote.ts`. Set `PUBLIC_STRIPE_LINK` and `PUBLIC_WEB3FORMS_KEY` in Netlify, and in `.env` locally (see `.env.example`). Use a Stripe test-mode link locally.
 - FAQ answers: `src/data/faqs.ts`
 - Colours and shared styles: `src/styles/global.css`
 - Contact form: Netlify Forms. Turn on form detection and email notifications in the Netlify dashboard.
