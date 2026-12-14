@@ -1,4 +1,5 @@
 ---
+import BeeDoodle from './BeeDoodle.astro';
 import step1 from '../assets/figma/step-1.svg?url';
 import step2 from '../assets/figma/step-2.svg?url';
 import step3 from '../assets/figma/step-3.svg?url';
@@ -8,9 +9,15 @@ const steps = [
   { icon: step2, title: 'Pay online', text: 'Check your quote and pay securely before booking.' },
   { icon: step3, title: 'Pick your time', text: 'Choose the date and time that suit you.' },
 ];
+
+interface Props {
+  cream?: boolean;
+  bee?: boolean;
+}
 ---
 
-<section id="how" aria-labelledby="how-title" class="section flex flex-col gap-7">
+<section id="how" aria-labelledby="how-title" class:list={['section relative flex flex-col gap-7', Astro.props.cream && 'bg-cream']}>
+  {Astro.props.bee && <BeeDoodle class="top-6 right-[5.625rem] hidden w-[11.25rem] lg:block" />}
   <h2 id="how-title" class="heading">How booking works</h2>
   <ol class="grid gap-7 lg:grid-cols-3">
     {steps.map((step) => (

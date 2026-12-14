@@ -1,0 +1,57 @@
+---
+// Every call to action on the site.
+// section: a centred button that closes a section (mid page)
+// hero: the booking button on its own
+// buttons: booking and call buttons together (page heroes)
+// closing: the yellow banner that ends most pages
+import BeeDoodle from './BeeDoodle.astro';
+import phone from '../assets/figma/phone.svg?url';
+import { BOOKING_URL, business } from '../data/site';
+
+interface Props {
+  variant?: 'section' | 'hero' | 'buttons' | 'closing';
+  label?: string;
+  class?: string;
+}
+
+const { variant = 'section', label = 'Get your quote', class: className } = Astro.props;
+const primary = 'button w-full bg-honey text-ink sm:w-auto';
+const secondary = 'button w-full border-2 border-ink text-ink sm:w-auto';
+---
+
+{variant === 'section' && (
+  <div data-cta class:list={['flex w-full justify-center', className]}>
+    <a href={BOOKING_URL} class={primary}>{label}</a>
+  </div>
+)}
+
+{variant === 'hero' && (
+  <div data-cta class="flex w-full">
+    <a href={BOOKING_URL} class={primary}>{label}</a>
+  </div>
+)}
+
+{variant === 'buttons' && (
+  <div data-cta class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+    <a href={BOOKING_URL} class={primary}>Get your quote</a>
+    <a href={business.phoneHref} class={secondary}>
+      <img src={phone} alt="" width="20" height="20" />
+      Call {business.phone}
+    </a>
+  </div>
+)}
+
+{variant === 'closing' && (
+  <section data-cta aria-labelledby="cta-title" class="relative flex flex-col items-center gap-5 bg-honey px-6 py-14 text-center text-ink lg:py-[5.5rem]">
+    <BeeDoodle banner class="top-0.5 left-2 w-[5.0625rem] lg:top-6 lg:left-8 lg:w-32 xl:top-10 xl:left-[5.625rem] xl:w-[11.25rem]" />
+    <h2 id="cta-title" class="max-w-[50rem] font-display text-[2.125rem] leading-[1.12] lg:text-5xl">Ready for a clean home?</h2>
+    <p class="max-w-[40rem] text-lg">Get your price online in a few taps, whether you want a one-time deep clean or regular upkeep.</p>
+    <div class="flex flex-col items-center gap-4 sm:flex-row">
+      <a href={BOOKING_URL} class="button bg-ink text-[17px] text-white">Get your quote</a>
+      <a href={business.phoneHref} class="button border-2 border-ink text-[17px]">
+        <img src={phone} alt="" width="20" height="20" />
+        Call {business.phone}
+      </a>
+    </div>
+  </section>
+)}

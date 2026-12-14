@@ -12,13 +12,13 @@ export const homeFaqs = [
   faq('How do I book?', 'Choose your service and home size online, pay securely, then pick the date and time that suit you.'),
   faq('How can I pay?', 'You pay online when you book, before you pick your date and time. [Payment methods she accepts]'),
   faq('How much does it cost?', 'It depends on your service, home size and extras. Choose them online and see your total before you pay. Prices are in CAD, before GST.'),
-  faq('Which clean should I choose?', 'Standard is regular upkeep, one-time or recurring. Deep is a detailed top to bottom reset. Move In/Out gets an empty home ready for handover.'),
+  faq('Which clean should I choose?', '[Standard cleaning](/standard-cleaning/) is regular upkeep, one-time or recurring. [Deep cleaning](/deep-cleaning/) is a detailed top to bottom reset. [Move in and move out cleaning](/move-out-cleaning/) gets an empty home ready for handover.'),
   faq('Do you bring a vacuum?', vacuum),
   faq('What is not included?', notIncluded),
   faq('Where do you clean?', `${new Intl.ListFormat('en-GB').format(towns)}.`),
-  faq('Can I cancel or reschedule?', '[Her policy]'),
+  faq('Can I cancel or reschedule?', '[Her policy] Cancellations are covered in our [terms of service](/terms/).'),
   faq('What are your hours?', `${business.hours}. ${business.closed}.`),
-  faq('Do I need to be home?', '[Her policy]'),
+  faq('Do I need to be home?', '[Her policy] You can also [ask us about access to your home](/contact/).'),
 ];
 
 export const serviceFaqs = [

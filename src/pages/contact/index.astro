@@ -1,7 +1,13 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
 import { business } from '../../data/site';
+import mail from '../../assets/figma/contact-mail.svg?url';
+import phone from '../../assets/figma/contact-phone.svg?url';
+import pin from '../../assets/figma/contact-pin.svg?url';
+import clock from '../../assets/figma/contact-clock.svg?url';
+import insta from '../../assets/figma/contact-insta.svg?url';
 
 const fields = [
   { label: 'Name', name: 'name', type: 'text', autocomplete: 'name' },
@@ -9,6 +15,13 @@ const fields = [
   { label: 'Phone', name: 'phone', type: 'tel', autocomplete: 'tel' },
   { label: 'Email', name: 'email', type: 'email', autocomplete: 'email' },
 ] as const;
+const details = [
+  { icon: mail, label: 'Email', lines: [business.email], href: `mailto:${business.email}` },
+  { icon: phone, label: 'Phone', lines: [business.phone], href: business.phoneHref },
+  { icon: pin, label: 'Location', lines: ['Based in Edmonton, Alberta'] },
+  { icon: clock, label: 'Hours', lines: ['Monday to Friday, 9 am to 5 pm', 'Saturday, 9 am to 12 pm'] },
+  { icon: insta, label: 'Instagram', lines: [business.instagramHandle], href: business.instagramUrl },
+];
 const input = 'w-full rounded-lg border border-field bg-white px-4 text-base font-normal';
 const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
 ---
@@ -37,15 +50,27 @@ const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
         <button type="submit" class="button bg-ink text-white">Send enquiry</button>
       </form>
     </section>
-    <section aria-labelledby="reach-title" class="flex flex-col gap-3 text-[17px]">
-      <h2 id="reach-title" class="font-display text-[1.75rem] leading-[1.12]">Reach us directly</h2>
-      <address class="flex flex-col gap-3 not-italic">
-        <p>Phone: <a href={business.phoneHref} class="hover:underline">{business.phone}</a></p>
-        <p>Email: <a href={`mailto:${business.email}`} class="break-all hover:underline">{business.email}</a></p>
-        <p>Instagram: <a href={business.instagramUrl} class="hover:underline">{business.instagramHandle}</a></p>
-      </address>
-      <p>{business.hours}</p>
-      <p>{business.closed}</p>
+    <section aria-labelledby="reach-title" class="flex flex-col gap-3">
+      <Cta class="mb-6 lg:order-last lg:mt-5 lg:mb-0" />
+      <h2 id="reach-title" class="font-display text-[1.75rem] leading-[1.12]">Contact information</h2>
+      <ul class="flex flex-col gap-3">
+        {details.map((detail) => {
+          const Tag = detail.href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag href={detail.href} class="flex items-start gap-4 rounded-[0.875rem] bg-cream px-5 py-[1.125rem] leading-normal">
+                <span class="flex size-11 flex-none items-center justify-center rounded-[0.625rem] bg-honey">
+                  <img src={detail.icon} alt="" width="24" height="24" />
+                </span>
+                <span class="flex min-w-0 flex-col gap-0.5">
+                  <span class="text-sm">{detail.label}</span>
+                  {detail.lines.map((line) => <span class="font-bold break-words">{line}</span>)}
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   </div>
 </PageLayout>

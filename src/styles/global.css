@@ -5,6 +5,8 @@
   --color-white: #ffffff;
   --color-ink: #121212;
   --color-honey: #ffc62a;
+  --color-honey-deep: #eeb100;
+  --color-ink-soft: #383838;
   --color-cream: #fff7e0;
   --color-sand: #ede3c4;
   --color-field: #8a8a8a;
@@ -13,7 +15,7 @@
 }
 
 @theme inline {
-  --font-display: var(--font-gloock), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -27,9 +29,52 @@
 }
 
 @layer components {
+  .mobile-menu {
+    @apply fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-4/5 max-w-xs border-l border-rule bg-ink p-0 text-white;
+    translate: 100% 0;
+  }
+  .mobile-menu[open] { translate: 0 0; }
+  .mobile-menu::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(8px); }
+  html:has(.mobile-menu[open]) { overflow: hidden; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu { transition: translate 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+    .mobile-menu[open] { transition-duration: 0.25s; }
+    @starting-style {
+      .mobile-menu[open] { translate: 100% 0; }
+    }
+  }
+
+  /* Fraunces is only loaded in SemiBold, as in the design */
+  .font-display { font-weight: 600; }
+
+  /* Links inside body copy */
+  .link { @apply underline underline-offset-2 decoration-1 hover:decoration-2; }
+
+  /* Phone call and quote bar. The footer has matching bottom padding so it is never covered. */
+  .sticky-bar {
+    @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-3 border-t border-sand bg-white px-4 pt-3;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .sticky-bar[hidden] { display: none; }
+  body:has(:is(input, textarea):focus) .sticky-bar { display: none; }
+  @media (width < 48rem) {
+    html { scroll-padding-bottom: 5.5rem; }
+  }
+
   .section { @apply px-6 py-12 lg:px-20 lg:py-[5.5rem]; }
   .section-tight { @apply px-6 py-8 lg:px-20 lg:py-14; }
-  .heading { @apply font-display text-[2rem] leading-[1.12] lg:text-[2.75rem]; }
-  .subheading { @apply font-display text-2xl leading-[1.12]; }
+  .heading { @apply font-display font-semibold text-[2rem] leading-[1.12] lg:text-[2.75rem]; }
+  .subheading { @apply font-display font-semibold text-2xl leading-[1.12]; }
   .button { @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-center font-bold; }
 }
+
+/* Button hover states. Outside the layers so they win over the background utilities.
+   Only on devices that can hover, so a tap on a phone does not leave a button stuck. */
+.button { transition: background-color 0.15s ease; }
+@media (hover: hover) {
+  .button.bg-honey:hover { background-color: var(--color-honey-deep); }
+  .button.bg-ink:hover { background-color: var(--color-ink-soft); }
+  .button.border-ink:hover { background-color: rgb(18 18 18 / 0.1); }
+}
+.button:active { translate: 0 1px; }

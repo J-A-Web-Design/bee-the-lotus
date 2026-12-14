@@ -1,19 +1,22 @@
 ---
-import { BOOKING_URL } from '../data/site';
+import BeeDoodle from './BeeDoodle.astro';
+import Cta from './Cta.astro';
 
 interface Props {
   eyebrow: string;
   heading: string;
-  intro: string;
+  intro?: string;
   book?: boolean;
+  bee?: boolean;
 }
 
-const { eyebrow, heading, intro, book = false } = Astro.props;
+const { eyebrow, heading, intro, book = false, bee = true } = Astro.props;
 ---
 
-<section aria-labelledby="page-title" class:list={['flex flex-col items-start bg-cream px-6 py-12 lg:px-20', book ? 'gap-5 lg:py-[5.5rem]' : 'gap-4 lg:py-20']}>
+<section aria-labelledby="page-title" class:list={['relative flex flex-col items-start bg-cream px-6 py-12 lg:px-20', book ? 'gap-5 lg:py-[5.5rem]' : 'gap-4 lg:py-20']}>
+  {bee && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
   <h1 id="page-title" class="text-sm font-bold">{eyebrow}</h1>
   <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
-  <p class="text-lg">{intro}</p>
-  {book && <a href={BOOKING_URL} class="button bg-honey">Get a free quote and book</a>}
+  <p class="text-lg"><slot>{intro}</slot></p>
+  {book && <Cta variant="buttons" />}
 </section>

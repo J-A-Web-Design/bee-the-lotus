@@ -4,14 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import Steps from '../components/Steps.astro';
 import PagePhoto from '../components/PagePhoto.astro';
+import Cta from '../components/Cta.astro';
 ---
 
 <PageLayout
   title="House Cleaning Services | BeeTheLotus"
   description="Six house cleaning services, including standard, deep and move in/out. See your total online before you pay."
 >
-  <PageHero eyebrow="House cleaning services" heading="Pick the clean your home needs" intro="Six cleaning services. See your total online before you pay." />
+  <PageHero eyebrow="House cleaning services" heading="Pick the clean your home needs" intro="Six cleaning services. See your total online before you pay." book />
   <PagePhoto label="Photo of Kendra and Mike at work" />
-  <ServiceCards heading="Our cleaning services" class="bg-cream" all />
+  <ServiceCards heading="Our cleaning services" class="bg-cream" all>
+    <Cta />
+  </ServiceCards>
   <Steps />
 </PageLayout>

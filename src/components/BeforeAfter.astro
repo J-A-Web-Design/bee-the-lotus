@@ -1,16 +1,19 @@
 ---
+import BeeDoodle from './BeeDoodle.astro';
 import PhotoSlot from './PhotoSlot.astro';
 
 interface Props {
   pairs: string[];
+  bee?: boolean;
 }
 
-const { pairs } = Astro.props;
+const { pairs, bee = false } = Astro.props;
 // Two pairs on the service pages are shown taller than three on the home page
 const height = pairs.length > 2 ? 'h-[10.625rem] lg:h-[12.5rem]' : 'h-[10.625rem] lg:h-80';
 ---
 
-<section aria-labelledby="before-after-title" class="flex flex-col gap-6 bg-cream px-6 py-12 lg:p-20">
+<section aria-labelledby="before-after-title" class="relative flex flex-col gap-6 px-6 py-12 lg:p-20">
+  {bee && <BeeDoodle class="top-1 right-2.5 w-[5.625rem] lg:top-6 lg:right-[5.625rem] lg:w-[11.25rem]" />}
   <h2 id="before-after-title" class="heading">Before and after</h2>
   <p class="text-lg">Real cleans by BeeTheLotus.</p>
   <ul class:list={['grid gap-6', pairs.length > 2 ? 'lg:grid-cols-3' : 'lg:grid-cols-2']}>
@@ -28,4 +31,5 @@ const height = pairs.length > 2 ? 'h-[10.625rem] lg:h-[12.5rem]' : 'h-[10.625rem
       </li>
     ))}
   </ul>
+  <slot />
 </section>

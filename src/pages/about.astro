@@ -3,6 +3,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import MeetCleaner from '../components/MeetCleaner.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
+import Cta from '../components/Cta.astro';
 import { business } from '../data/site';
 
 const reasons = [
@@ -17,16 +18,20 @@ const reasons = [
   title="About | BeeTheLotus"
   description="About BeeTheLotus, house cleaning in Edmonton with prices and task lists you can see before you book."
 >
-  <PageHero eyebrow="About BeeTheLotus" heading={business.tagline} intro="[One or two lines on who Kendra is and where she is based]" />
+  <PageHero eyebrow="About BeeTheLotus" heading={business.tagline} intro="[One or two lines on who Kendra is and where she is based]" book />
   <section aria-labelledby="who-title" class="flex flex-col gap-3 px-6 py-8 lg:px-20 lg:py-16">
     <h2 id="who-title" class="heading">Who we clean for</h2>
     <p class="text-lg">Cleaning tailored to your home, for homeowners, families, tenants, landlords and busy professionals.</p>
+    <p class="text-lg">Take a look at <a href="/services/" class="link">our house cleaning services</a> and <a href="/areas/" class="link">the areas we clean</a>.</p>
   </section>
   <MeetCleaner />
-  <div class="grid gap-4 px-6 py-8 lg:grid-cols-3 lg:px-20 lg:py-16">
+  <div class="flex flex-col gap-8 px-6 py-8 lg:px-20 lg:py-16">
+    <div class="grid gap-4 lg:grid-cols-3">
     {['Photo of the team', 'Photo of supplies', 'Photo of a finished room'].map((label) => (
       <PhotoSlot label={label} class="h-[12.5rem] lg:h-[18.75rem]" />
     ))}
+    </div>
+    <Cta />
   </div>
   <section aria-labelledby="why-title" class="flex flex-col gap-6 bg-cream px-6 py-12 lg:p-20">
     <h2 id="why-title" class="heading">Why book BeeTheLotus</h2>
@@ -38,5 +43,6 @@ const reasons = [
         </li>
       ))}
     </ul>
+    <p>Have something to ask first? <a href="/contact/" class="link">Send us a message</a>.</p>
   </section>
 </PageLayout>

@@ -16,11 +16,13 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Gloock',
-      cssVariable: '--font-gloock',
-      weights: [400],
+      name: 'Fraunces',
+      cssVariable: '--font-fraunces',
+      weights: [600],
       styles: ['normal'],
       subsets: ['latin'],
+      // Optical size follows the text size, and WONK matches the letterforms in the design
+      options: { experimental: { variableAxis: { opsz: [['9', '144']], WONK: ['1'] } } },
     },
     {
       provider: fontProviders.google(),

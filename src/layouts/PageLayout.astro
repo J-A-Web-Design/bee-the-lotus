@@ -2,7 +2,8 @@
 // Header, main, closing call to action and footer shared by every page
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
-import ClosingCta from '../components/ClosingCta.astro';
+import Cta from '../components/Cta.astro';
+import StickyBar from '../components/StickyBar.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
@@ -20,7 +21,8 @@ const { cta = true, ...meta } = Astro.props;
   <Header />
   <main id="main">
     <slot />
-    {cta && <ClosingCta />}
+    {cta && <Cta variant="closing" />}
   </main>
   <Footer />
+  <StickyBar />
 </BaseLayout>
