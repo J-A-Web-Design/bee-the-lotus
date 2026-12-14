@@ -14,7 +14,7 @@ const frame = 'absolute top-[7.34%] left-[7.16%] h-[92.66%] w-[85.67%] rounded-2
   <img src={hexagon} alt="" width="104" height="120" class="absolute top-0 left-[79.5%] w-[20.5%] lg:left-[80.74%] lg:w-[19.26%]" />
   <img src={hexagon} alt="" width="52" height="60" class="absolute -top-[0.45%] left-[68.3%] w-[10.23%] lg:left-[70.15%] lg:w-[9.63%]" />
   {hero ? (
-    <Image src={hero.src} alt={hero.alt || 'Photo: a bright, clean living room'} widths={[400, 800, 1200].filter((width) => width <= hero.src.width)} sizes="(min-width: 64rem) 40vw, 90vw" loading="eager" fetchpriority="high" class:list={[frame, 'object-cover']} />
+    <Image src={hero.src} alt={hero.alt || 'Photo: a bright, clean living room'} widths={[...[400, 800].filter((width) => width < hero.src.width), Math.min(1200, hero.src.width)]} sizes="(min-width: 64rem) 40vw, 90vw" loading="eager" fetchpriority="high" class:list={[frame, 'object-cover']} />
   ) : (
     <div class:list={[frame, 'flex items-center justify-center bg-sand px-2 text-center text-sm font-bold']}>[Photo: a bright, clean living room]</div>
   )}
