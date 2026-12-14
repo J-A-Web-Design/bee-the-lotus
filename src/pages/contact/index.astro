@@ -2,6 +2,8 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import { contactFaqs } from '../../data/faqs';
 import { business } from '../../data/site';
 import mail from '../../assets/figma/contact-mail.svg?url';
 import phone from '../../assets/figma/contact-phone.svg?url';
@@ -78,4 +80,5 @@ const label = 'flex w-full flex-col gap-1.5 text-[15px] font-bold';
       </ul>
     </section>
   </div>
+  {contactFaqs.length > 0 && <Faq heading="Before your clean" items={contactFaqs} />}
 </PageLayout>

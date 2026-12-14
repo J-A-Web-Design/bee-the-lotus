@@ -8,7 +8,6 @@ const links = [
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services', children: [{ href: '/services/', label: 'All services' }, ...Object.values(services).map((s) => ({ href: s.href, label: s.name }))] },
   { href: '/areas/', label: 'Areas' },
-  { href: '/faq/', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
 ];
 const row = 'flex h-13 w-full items-center justify-between rounded-xl border border-rule bg-white/5 px-4 text-xl font-bold hover:bg-white/10';

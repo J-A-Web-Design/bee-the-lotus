@@ -22,12 +22,9 @@ const description = 'Standard, deep and move in/out cleaning. Choose your home s
 
 const problems = [
   [timeIcon, 'No time to clean', 'Work and family fill the week, and the floors and bathrooms wait.', 'Book a one-time or recurring clean and get that time back.'],
-  [priceIcon, 'Unclear pricing', 'It is hard to plan when you have to chase someone for a quote.', 'Pick your service and home size online and [see your total](/faq/) before you pay.'],
+  [priceIcon, 'Unclear pricing', 'It is hard to plan when you have to chase someone for a quote.', 'Pick your service and home size online and [see your total](/book/) before you pay.'],
   [listIcon, 'Not knowing what is included', '"A clean" can mean different things to different people.', 'Every package has a room by room task list, so you know what gets done.'],
 ];
-
-// The design shows eight questions here; the FAQ page has them all
-const faqs = homeFaqs.filter((item) => !/cancel|be home/.test(item.question));
 
 const schema = {
   '@context': 'https://schema.org',
@@ -103,5 +100,5 @@ const schema = {
     <a href="/areas/" class="button self-center bg-ink text-white">See all areas we serve</a>
   </section>
 
-  <Faq heading="Frequently asked questions" items={faqs} more={{ href: '/faq/', label: 'See all questions' }} cream markup />
+  <Faq heading="Frequently asked questions" items={homeFaqs} markup />
 </PageLayout>

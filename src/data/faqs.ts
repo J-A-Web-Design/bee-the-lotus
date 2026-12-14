@@ -20,10 +20,16 @@ export const homeFaqs = [
   faq('Do you bring a vacuum?', vacuum),
   faq('What is not included?', notIncluded),
   faq('Where do you clean?', `${new Intl.ListFormat('en-GB').format(towns)}.`),
-  faq('Can I cancel or reschedule?', '[Her policy] Cancellations are covered in our [terms of service](/terms/).'),
   faq('What are your hours?', `${business.hours}. ${business.closed}.`),
-  faq('Do I need to be home?', '[Her policy] You can also [ask us about access to your home](/contact/).'),
 ];
+
+// Asked on Contact. A question stays unpublished until the owner has answered it.
+export const contactFaqs = [
+  ['Can I cancel or reschedule?', '[Her policy] Cancellations are covered in our [terms of service](/terms/).'],
+  ['Do I need to be home?', '[Her policy] You can also [ask us about access to your home](/contact/).'],
+]
+  .filter(([, answer]) => import.meta.env.DEV || !/\[[^\]]+\](?!\()/.test(answer))
+  .map(([question, answer]) => ({ question, answer }));
 
 export const serviceFaqs = [
   faq('Do you bring a vacuum?', vacuum),

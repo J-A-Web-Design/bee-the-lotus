@@ -19,3 +19,9 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The FAQ page is gone. Its questions live on the pages they belong to.
+[[redirects]]
+  from = "/faq"
+  to = "/"
+  status = 301

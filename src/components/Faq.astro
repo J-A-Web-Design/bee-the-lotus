@@ -3,17 +3,13 @@ import down from '../assets/figma/chevron-down.svg?url';
 import up from '../assets/figma/chevron-up.svg?url';
 
 interface Props {
-  heading?: string;
-  label?: string;
+  heading: string;
   items: { question: string; answer: string }[];
-  cream?: boolean;
-  links?: boolean;
-  more?: { href: string; label: string };
   // Adds FAQPage data for search engines and AI tools
   markup?: boolean;
 }
 
-const { heading, label, items, cream = false, links = false, more, markup = false } = Astro.props;
+const { heading, items, markup = false } = Astro.props;
 // Splits into [text, linkText, href, text, ...]
 const parts = (answer: string) => answer.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
 // Answers still waiting on the client stay out of the data
@@ -28,19 +24,18 @@ const faqPage = {
 ---
 
 {markup && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqPage)} />}
-<section id="faq" aria-labelledby={heading ? 'faq-title' : undefined} aria-label={label} class:list={['px-5 py-8 lg:px-20 lg:py-12', cream && 'bg-cream']}>
+<section id="faq" aria-labelledby="faq-title" class="bg-cream px-5 py-8 lg:px-20 lg:py-12">
   <div class="mx-auto flex max-w-[52.5rem] flex-col gap-2">
-    {heading && <h2 id="faq-title" class="text-center font-display text-[1.625rem] leading-[1.12] lg:text-[2rem]">{heading}</h2>}
+    <h2 id="faq-title" class="text-center font-display text-[1.625rem] leading-[1.12] lg:text-[2rem]">{heading}</h2>
     {items.map((item) => (
-      <details class:list={['card group rounded-[0.625rem]', cream ? 'bg-white' : 'bg-cream']}>
+      <details class="card group rounded-[0.625rem] bg-white">
         <summary class="faq-question rounded-[0.625rem] flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-bold group-open:pb-1.5 [&::-webkit-details-marker]:hidden">
           {item.question}
           <img src={down} alt="" width="16" height="16" class="group-open:hidden" />
           <img src={up} alt="" width="16" height="16" class="hidden group-open:block" />
         </summary>
-        <p class="px-4 pb-3 text-[15px]">{parts(item.answer).map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? (links ? <a href={all[i + 1]} class="link">{part}</a> : part) : null))}</p>
+        <p class="px-4 pb-3 text-[15px]">{parts(item.answer).map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? <a href={all[i + 1]} class="link">{part}</a> : null))}</p>
       </details>
     ))}
-    {more && <a href={more.href} class="button mt-4 self-center bg-ink text-white">{more.label}</a>}
   </div>
 </section>

@@ -72,9 +72,9 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
       ))}
     </ul>
     <p class="text-sm">Prices in CAD, before GST.</p>
-    <p>The <a href="/faq/" class="link">house cleaning FAQ</a> covers what is not included. For anything else, <a href="/contact/" class="link">send us your question</a>.</p>
+    <p>Not sure what is covered? Check the questions below. For anything else, <a href="/contact/" class="link">send us your question</a>.</p>
   </section>
 
   <Steps />
-  <Faq heading="Common questions" items={serviceFaqs} more={{ href: '/faq/', label: 'See all questions' }} cream />
+  <Faq heading="Common questions" items={serviceFaqs} />
 </PageLayout>

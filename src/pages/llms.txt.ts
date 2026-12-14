@@ -21,7 +21,6 @@ export const GET: APIRoute = ({ site }) => {
     '## More',
     link('All services', '/services/'),
     link('Service areas', '/areas/'),
-    link('Frequently asked questions', '/faq/'),
     link('About', '/about/'),
     link('Contact', '/contact/'),
     '',

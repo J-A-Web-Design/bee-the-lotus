@@ -102,5 +102,5 @@ const separator = (i: number) => (i === 0 ? '' : i === nearby.length - 1 ? ' and
     <h2 id="nearby-title" class="heading">{entry.cityOption === 'Calgary' || name === 'Airdrie' ? 'Other areas' : 'Nearby areas'}</h2>
     <p class="text-lg">{nearby.length > 0 && <Fragment>We also clean in {nearby.map((town, i) => <Fragment>{separator(i)}<a href={town.href} class="link">{town.name}</a></Fragment>)}. </Fragment>}See <a href="/areas/" class="link">every town we clean in</a>.</p>
   </section>
-  <Faq heading={`${name} cleaning questions`} items={questions} more={{ href: '/faq/', label: 'See all questions' }} cream markup />
+  <Faq heading={`${name} cleaning questions`} items={questions} markup />
 </PageLayout>
