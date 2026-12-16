@@ -36,6 +36,7 @@ export default config({
           defaultValue: 'Surrounding area',
         }),
         heading: fields.text({ label: 'Local heading', validation: { isRequired: true } }),
+        intro: fields.text({ label: 'Opening line under the headline', description: 'Different for every town. Do not repeat the local text.', multiline: true, validation: { isRequired: true } }),
         text: fields.text({ label: 'Local text', multiline: true, validation: { isRequired: true } }),
         description: fields.text({ label: 'Search result description', description: 'Different for every town.', multiline: true, validation: { isRequired: true, length: { max: 160 } } }),
         nearby: fields.array(fields.relationship({ label: 'Town', collection: 'towns', validation: { isRequired: true } }), {

@@ -7,6 +7,7 @@ interface Entry {
   name: string;
   cityOption: 'Edmonton' | 'Calgary' | 'Surrounding area';
   heading: string;
+  intro?: string;
   text: string;
   description: string;
   nearby: string[];

@@ -47,7 +47,7 @@ const separator = (i: number) => (i === 0 ? '' : i === nearby.length - 1 ? ' and
 ---
 
 <PageLayout title={`House Cleaning ${name} | BeeTheLotus`} description={entry.description}>
-  <PageHero eyebrow={`House cleaning in ${name}`} heading={`A clean home in ${name}, booked online`} intro={`BeeTheLotus cleans homes in ${name}. We offer Standard, Deep and Move In/Out cleaning, and you see your total before you pay.`} photo={entry.photo} photoLabel={`Photo of a recent ${name} clean`} book />
+  <PageHero eyebrow={`House cleaning in ${name}`} heading={`A clean home in ${name}, booked online`} intro={entry.intro} photo={entry.photo} photoLabel={`Photo of a recent ${name} clean`} book />
 
   <ServiceCards heading={`Cleaning services in ${name}`} prices="short">
     <p class="-mt-4">Want us back regularly? Choose weekly, bi-weekly or monthly. Recurring Standard cleans start at ${PRICES.standardRecurring[0]}, before GST.</p>
