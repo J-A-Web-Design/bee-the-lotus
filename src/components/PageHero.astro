@@ -21,9 +21,9 @@ const { eyebrow, heading, intro, book = false, bee = true, photo, photoLabel } =
 const split = Boolean(photo || photoLabel);
 ---
 
-<section aria-labelledby="page-title" class:list={['relative flex flex-col bg-cream px-6 lg:px-20', split ? 'gap-6 pt-6 pb-12 lg:flex-row lg:items-center lg:gap-10' : 'py-12', book ? 'lg:py-[5.5rem]' : 'lg:py-20']}>
+<section aria-labelledby="page-title" class:list={['relative flex flex-col bg-cream px-6 lg:px-20', split ? 'gap-6 pt-6 pb-12 lg:flex-row lg:items-stretch lg:gap-10 lg:py-0 lg:pr-0' : 'py-12', !split && (book ? 'lg:py-[5.5rem]' : 'lg:py-20')]}>
   {bee && !split && <BeeDoodle class={`right-[5.625rem] hidden w-[13.5rem] lg:block ${book ? 'top-2' : 'top-0'}`} />}
-  <div class:list={['flex w-full min-w-0 flex-col items-start lg:flex-1', book ? 'gap-5' : 'gap-4']}>
+  <div class:list={['flex w-full min-w-0 flex-col items-start lg:flex-1', book ? 'gap-5' : 'gap-4', split && 'lg:justify-center lg:py-20']}>
     <Breadcrumbs />
     <h1 id="page-title" class="font-bold">{eyebrow}</h1>
     <p class="font-display text-[2.5rem] leading-[1.12] lg:text-[3.75rem]">{heading}</p>
@@ -34,7 +34,7 @@ const split = Boolean(photo || photoLabel);
   {split && (
     <Fragment>
       {bee && <BeeDoodle class="top-1 left-[31%] hidden w-[9rem] xl:block" />}
-      <PhotoSlot label={photoLabel ?? eyebrow} photo={photo} eager class="h-[13.75rem] max-lg:order-first lg:h-[26.25rem] lg:w-[46.5%] lg:max-w-[32.5rem] lg:flex-none" />
+      <PhotoSlot label={photoLabel ?? eyebrow} photo={photo} eager class="h-[13.75rem] max-lg:order-first lg:h-auto lg:min-h-[26.25rem] lg:w-1/2 lg:flex-none lg:rounded-none" />
     </Fragment>
   )}
 </section>

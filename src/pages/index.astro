@@ -51,11 +51,11 @@ const schema = {
 <PageLayout title={title} description={description}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
-  <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:min-h-[clamp(27rem,calc(100svh-12.3125rem),48rem)] lg:flex-row lg:gap-20 lg:py-0 lg:pr-0 lg:pl-20">
-    <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5 lg:py-6">
-      <h1 id="page-title" class="font-bold">{fill(home.eyebrow)}</h1>
-      <p class="font-display text-[2.125rem] leading-[1.1] lg:max-w-[33rem] lg:text-[3.25rem] xl:text-[4.5rem]">{business.tagline}</p>
-      <p class="text-lg">{fill(home.intro)}</p>
+  <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:min-h-[clamp(28rem,calc(100svh-11.5rem),46rem)] lg:flex-row lg:items-stretch lg:gap-16 lg:py-0 lg:pr-0 lg:pl-20">
+    <div class="flex w-full flex-1 flex-col items-start gap-3 lg:justify-center lg:gap-6 lg:py-16">
+      <h1 id="page-title" class="font-bold lg:text-sm lg:tracking-[0.14em] lg:uppercase">{fill(home.eyebrow)}</h1>
+      <p class="font-display text-[2.125rem] leading-[1.1] lg:max-w-[34rem] lg:text-[3.5rem] xl:text-[4.75rem]">{business.tagline}</p>
+      <p class="text-lg lg:max-w-[32rem] lg:text-xl">{fill(home.intro)}</p>
       <Cta variant="hero" onPhones />
       <p class="flex items-center gap-2.5">
         <img src={stars} alt={`Rated ${home.rating} out of 5`} width="120" height="24" />
