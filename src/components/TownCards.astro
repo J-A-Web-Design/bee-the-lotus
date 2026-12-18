@@ -21,7 +21,7 @@ const { names, tall = false } = Astro.props;
       <li class="flex">
         <Card href={href} class:list={[href && 'card-link', 'card flex w-full flex-col overflow-hidden rounded-[1.25rem] bg-cream']}>
           {picture ? (
-            <Image src={picture} alt={town.cityPhotoAlt || name} widths={[400, 800].filter((width) => width < picture.width).concat(Math.min(1200, picture.width))} sizes="(min-width: 64rem) 33vw, 100vw" loading="lazy" class:list={['h-40 w-full object-cover object-[50%_75%]', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]']} />
+            <Image src={picture} alt={town.cityPhotoAlt || `Photo of ${name}`} widths={[400, 800].filter((width) => width < picture.width).concat(Math.min(1200, picture.width))} sizes="(min-width: 64rem) 33vw, 100vw" loading="lazy" class:list={['h-40 w-full object-cover object-[50%_75%]', tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]']} />
           ) : (
             <PhotoSlot label={`Photo of ${name}`} class={`h-40 !rounded-none ${tall ? 'lg:h-[13.75rem]' : 'lg:h-[11.25rem]'}`} />
           )}

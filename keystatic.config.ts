@@ -118,7 +118,7 @@ export default config({
           { label: 'Work photo beside the heading (optional)' },
         ),
         cityPhoto: fields.image({ label: 'City photo', description: 'Only your own photo, or one licensed for commercial use. No AI images.', directory: 'src/assets/uploads/towns', publicPath: '/src/assets/uploads/towns/' }),
-        cityPhotoAlt: fields.text({ label: 'City photo alt text' }),
+        cityPhotoAlt: fields.text({ label: 'City photo alt text', description: 'Say what is in the picture for people who cannot see it. For example: Stone railway station with a Calgary sign on a sunny day.' }),
         cityPhotoCredit: fields.text({ label: 'City photo credit', description: 'Fill in when the licence asks for it. It shows under the photo.' }),
       },
     }),
