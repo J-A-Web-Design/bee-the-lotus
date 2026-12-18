@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import QuoteRow from '../components/QuoteRow.astro';
 import Stepper from '../components/Stepper.astro';
 import { business } from '../data/site';
+import { booking as page, fill } from '../data/content';
 import { ADDONS, BATHS, CITIES, DEFAULT_SIZE, EXCLUSIONS, FREQUENCIES, SERVICES, SIZES, VACUUM_FEE, WINDOW_TIERS } from '../data/quote';
 
 const card = 'card flex min-w-0 flex-col gap-4 rounded-2xl bg-cream p-5 lg:p-6';
@@ -18,12 +19,12 @@ const check = 'mt-0.5 size-5 flex-none accent-ink';
 ---
 
 <PageLayout
-  title="Get a Quote and Book | BeeTheLotus"
-  description="Choose your service and home size, see your total in CAD including GST, pay online and pick your time."
+  title={fill(page.title)}
+  description={fill(page.description)}
   cta={false}
   bar={false}
 >
-  <PageHero eyebrow="House cleaning quote and booking" heading="Get your quote" intro="Choose your service and home size to see your total. Add extras and the total updates as you go. After you pay, you choose your date and time." />
+  <PageHero eyebrow={fill(page.eyebrow)} heading={fill(page.heading)} intro={fill(page.intro)} />
 
   <noscript>
     <p class="px-6 pt-8 font-bold lg:px-20">The quote calculator needs JavaScript. Call us on <a href={business.phoneHref} class="link">{business.phone}</a> for a price.</p>

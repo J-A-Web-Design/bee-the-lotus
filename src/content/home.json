@@ -1,0 +1,30 @@
+{
+  "title": "House Cleaning in Edmonton and Calgary | BeeTheLotus",
+  "description": "Standard, deep and move in/out cleaning. Choose your home size, see your total online and book.",
+  "eyebrow": "House cleaning in Edmonton and Calgary",
+  "intro": "BeeTheLotus cleans homes in Edmonton and Calgary. We offer Standard, Deep and Move In/Out cleaning. You see your price online, then book.",
+  "rating": "4.6",
+  "problemsHeading": "A clean home, without giving up your weekend",
+  "problems": [
+    {
+      "title": "No time to clean",
+      "problem": "Work and family fill the week, and the floors and bathrooms wait.",
+      "solution": "Book a one-time or recurring clean and get that time back."
+    },
+    {
+      "title": "Unclear pricing",
+      "problem": "It is hard to plan when you have to chase someone for a quote.",
+      "solution": "Pick your service and home size online and [see your total](/book/) before you pay."
+    },
+    {
+      "title": "Not knowing what is included",
+      "problem": "\"A clean\" can mean different things to different people.",
+      "solution": "Every package has a room by room task list, so you know what gets done."
+    }
+  ],
+  "servicesHeading": "Our cleaning services",
+  "areasHeading": "Where we clean",
+  "areasText": "We clean in [Edmonton](/edmonton/) and the towns around it, plus [Calgary](/areas/).",
+  "areasButton": "See all areas we serve",
+  "faqHeading": "Frequently asked questions"
+}

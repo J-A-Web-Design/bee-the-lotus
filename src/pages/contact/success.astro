@@ -1,12 +1,12 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { business } from '../../data/site';
+import { contact as page, fill } from '../../data/content';
 ---
 
 <PageLayout title="Enquiry sent | BeeTheLotus" description="Your enquiry was sent to BeeTheLotus." noindex>
-  <PageHero eyebrow="Contact BeeTheLotus" heading="Your message is sent">
-    We have your enquiry. For anything urgent, call {business.phone}.
+  <PageHero eyebrow={fill(page.eyebrow)} heading={fill(page.successHeading)}>
+    {fill(page.successText)}
     <a slot="actions" href="/services/" class="button bg-ink text-white">See our services</a>
   </PageHero>
 </PageLayout>

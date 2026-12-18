@@ -3,12 +3,10 @@ import BeeDoodle from './BeeDoodle.astro';
 import step1 from '../assets/figma/step-1.svg?url';
 import step2 from '../assets/figma/step-2.svg?url';
 import step3 from '../assets/figma/step-3.svg?url';
+import { fill, shared } from '../data/content';
 
-const steps = [
-  { icon: step1, title: 'Choose your clean', text: 'Pick a service and home size. Your total updates as you add extras.' },
-  { icon: step2, title: 'Pay online', text: 'Check your quote and pay securely before booking.' },
-  { icon: step3, title: 'Pick your time', text: 'Choose the date and time that suit you.' },
-];
+const icons = [step1, step2, step3];
+const steps = shared.steps.map((step, i) => ({ ...step, icon: icons[i] ?? step3 }));
 
 interface Props {
   cream?: boolean;
@@ -19,7 +17,7 @@ interface Props {
 
 <section id="how" aria-labelledby="how-title" class:list={['section relative flex flex-col gap-7', Astro.props.cream && 'bg-cream']}>
   {Astro.props.bee && <BeeDoodle class="top-6 right-[5.625rem] hidden w-[11.25rem] lg:block" />}
-  <h2 id="how-title" class="heading">How booking works</h2>
+  <h2 id="how-title" class="heading">{fill(shared.stepsHeading)}</h2>
   <ol class="grid gap-7 lg:grid-cols-3">
     {steps.map((step, i) => (
       <li class:list={['flex gap-3.5 lg:flex-col', Astro.props.cards && ['card rounded-2xl p-6', Astro.props.cream ? 'bg-white' : 'bg-cream']]}>
@@ -27,8 +25,8 @@ interface Props {
           <img src={step.icon} alt="" width="24" height="24" />
         </span>
         <div class="flex flex-col gap-1">
-          <h3 class="text-[1.1875rem] font-bold">{i + 1}. {step.title}</h3>
-          <p>{step.text}</p>
+          <h3 class="text-[1.1875rem] font-bold">{i + 1}. {fill(step.title)}</h3>
+          <p>{fill(step.text)}</p>
         </div>
       </li>
     ))}

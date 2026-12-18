@@ -1,0 +1,56 @@
+{
+  "title": "House Cleaning {town} | BeeTheLotus",
+  "eyebrow": "House cleaning in {town}",
+  "heading": "A clean home in {town}, booked online",
+  "servicesHeading": "Cleaning services in {town}",
+  "recurringNote": "Want us back regularly? Choose weekly, bi-weekly or monthly. Recurring Standard cleans start at {standardRecurringFrom}, before GST.",
+  "includedHeading": "What is included",
+  "notIncludedLabel": "Not included:",
+  "photoLabel": "Photo of a recent {town} clean",
+  "fitsHeading": "Which clean fits your home?",
+  "fits": [
+    {
+      "need": "Keeping on top of things",
+      "service": "Standard Cleaning"
+    },
+    {
+      "need": "Due for a proper reset",
+      "service": "Deep Cleaning"
+    },
+    {
+      "need": "Moving in or out",
+      "service": "Move In/Out"
+    }
+  ],
+  "nearbyHeading": "Nearby areas",
+  "nearbyHeadingFar": "Other areas",
+  "nearbyLead": "We also clean in",
+  "nearbyLinkText": "every town we clean in",
+  "questionsHeading": "{town} cleaning questions",
+  "questions": [
+    {
+      "question": "Do you clean in {town}?",
+      "answer": "Yes. We're based in Edmonton and clean homes in {town}. Choose your clean online, pick {cityOption} under City and add your street address."
+    },
+    {
+      "question": "How soon can you clean my {town} home?",
+      "answer": "You choose your date and time right after you pay online. Need it by a certain day? Call {phone} before you book."
+    },
+    {
+      "question": "How much is a house cleaning in {town}?",
+      "answer": "Standard cleans start at {standardFrom}, Deep at {deepFrom} and Move In/Out at {moveFrom} for homes up to {smallest}. GST is extra, and so is a {vacuumFee} vacuum charge unless you supply one."
+    },
+    {
+      "question": "Do you do move-out cleaning in {town}?",
+      "answer": "Yes. Move In/Out covers everything in a Deep clean, plus walls spot cleaned, vents and behind appliances. It starts at {moveFrom}, before GST."
+    },
+    {
+      "question": "Can you clean if I have pets?",
+      "answer": "Yes. Add the pets in home option, {petsFee}, when you book."
+    },
+    {
+      "question": "Do you bring a vacuum?",
+      "answer": "{vacuumText}"
+    }
+  ]
+}

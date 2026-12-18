@@ -13,18 +13,17 @@ import HeroArt from '../components/HeroArt.astro';
 import Cta from '../components/Cta.astro';
 import Reviews from '../components/Reviews.astro';
 import stars from '../assets/figma/stars.svg?url';
+import Rich from '../components/Rich.astro';
 import { homeFaqs } from '../data/faqs';
+import { fill, home } from '../data/content';
 import { REVIEWS_URL, business, towns } from '../data/site';
 import { townList } from '../data/towns';
 
-const title = 'House Cleaning in Edmonton and Calgary | BeeTheLotus';
-const description = 'Standard, deep and move in/out cleaning. Choose your home size, see your total online and book.';
+const title = fill(home.title);
+const description = fill(home.description);
 
-const problems = [
-  [timeIcon, 'No time to clean', 'Work and family fill the week, and the floors and bathrooms wait.', 'Book a one-time or recurring clean and get that time back.'],
-  [priceIcon, 'Unclear pricing', 'It is hard to plan when you have to chase someone for a quote.', 'Pick your service and home size online and [see your total](/book/) before you pay.'],
-  [listIcon, 'Not knowing what is included', '"A clean" can mean different things to different people.', 'Every package has a room by room task list, so you know what gets done.'],
-];
+const icons = [timeIcon, priceIcon, listIcon];
+const problems = home.problems.map((item, i) => ({ ...item, icon: icons[i] ?? listIcon }));
 
 const schema = {
   '@context': 'https://schema.org',
@@ -54,35 +53,35 @@ const schema = {
 
   <section aria-labelledby="page-title" class="flex flex-col items-center gap-4 bg-cream px-6 py-5 lg:min-h-[clamp(27rem,calc(100svh-12.3125rem),48rem)] lg:flex-row lg:gap-20 lg:py-0 lg:pr-0 lg:pl-20">
     <div class="flex w-full flex-1 flex-col items-start gap-3 lg:gap-5 lg:py-6">
-      <h1 id="page-title" class="font-bold">House cleaning in Edmonton and Calgary</h1>
+      <h1 id="page-title" class="font-bold">{fill(home.eyebrow)}</h1>
       <p class="font-display text-[2.125rem] leading-[1.1] lg:max-w-[33rem] lg:text-[3.25rem] xl:text-[4.5rem]">{business.tagline}</p>
-      <p class="text-lg">BeeTheLotus cleans homes in Edmonton and Calgary. We offer Standard, Deep and Move In/Out cleaning. You see your price online, then book.</p>
+      <p class="text-lg">{fill(home.intro)}</p>
       <Cta variant="hero" onPhones />
       <p class="flex items-center gap-2.5">
-        <img src={stars} alt="Rated 4.6 out of 5" width="120" height="24" />
-        <span><strong>4.6</strong> on <a href={REVIEWS_URL} class="underline">Google</a></span>
+        <img src={stars} alt={`Rated ${home.rating} out of 5`} width="120" height="24" />
+        <span><strong>{home.rating}</strong> on <a href={REVIEWS_URL} class="underline">Google</a></span>
       </p>
     </div>
     <HeroArt />
   </section>
 
   <section aria-labelledby="problems-title" class="flex flex-col gap-8 px-6 pt-7 pb-12 lg:px-20 lg:pt-12 lg:pb-[5.5rem]">
-    <h2 id="problems-title" class="heading">A clean home, without giving up your weekend</h2>
+    <h2 id="problems-title" class="heading">{fill(home.problemsHeading)}</h2>
     <ul class="grid gap-4 lg:grid-cols-3 lg:gap-5">
-      {problems.map(([icon, name, problem, solution]) => (
+      {problems.map(({ icon, title: name, problem, solution }) => (
         <li class="card flex flex-col items-start gap-3 rounded-2xl bg-cream p-6">
           <span class="flex size-11 items-center justify-center rounded-full bg-honey">
             <img src={icon} alt="" width="24" height="24" />
           </span>
           <h3 class="subheading">{name}</h3>
           <p>{problem}</p>
-          <p class="font-bold">{solution.split(/\[([^\]]+)\]\((\/[^)]*)\)/).map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? <a href={all[i + 1]} class="link">{part}</a> : null))}</p>
+          <p class="font-bold"><Rich text={solution} /></p>
         </li>
       ))}
     </ul>
   </section>
 
-  <ServiceCards heading="Our cleaning services" class="bg-cream" prices="full">
+  <ServiceCards heading={fill(home.servicesHeading)} class="bg-cream" prices="full">
     <Cta />
   </ServiceCards>
   <MeetCleaner white />
@@ -94,11 +93,11 @@ const schema = {
   </Reviews>
 
   <section aria-labelledby="areas-title" class="flex flex-col items-start gap-6 px-6 py-12 lg:p-20">
-    <h2 id="areas-title" class="heading">Where we clean</h2>
-    <p class="text-lg">We clean in <a href="/edmonton/" class="link">Edmonton</a> and the towns around it, plus <a href="/areas/" class="link">Calgary</a>.</p>
+    <h2 id="areas-title" class="heading">{fill(home.areasHeading)}</h2>
+    <p class="text-lg"><Rich text={home.areasText} /></p>
     <div class="w-full"><TownCards names={towns.slice(0, 3)} tall /></div>
-    <a href="/areas/" class="button self-center bg-ink text-white">See all areas we serve</a>
+    <a href="/areas/" class="button self-center bg-ink text-white">{fill(home.areasButton)}</a>
   </section>
 
-  <Faq heading="Frequently asked questions" items={homeFaqs} markup />
+  <Faq heading={fill(home.faqHeading)} items={homeFaqs} markup />
 </PageLayout>

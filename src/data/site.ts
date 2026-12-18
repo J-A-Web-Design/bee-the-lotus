@@ -1,18 +1,21 @@
+// Contact details and links. Edit them in /keystatic under "Business details".
+import settings from '../content/settings.json';
+
 export const BOOKING_URL = '/book/';
-export const REVIEWS_URL = 'https://share.google/sVXlxL0dktsAQWaQk';
-export const EHS_URL = 'https://www.yeghomeservices.ca/directory/beethelotus-residential-cleaning-services-edmonton/';
+export const REVIEWS_URL = settings.reviewsUrl;
+export const EHS_URL = settings.ehsUrl;
 
 export const business = {
-  name: 'BeeTheLotus',
-  tagline: 'Find happiness in a clean home',
-  phone: '(780) 860-0158',
-  phoneHref: 'tel:+17808600158',
-  email: 'beethelotus.xo@gmail.com',
-  instagramHandle: '@bee.the.lotus',
-  instagramUrl: 'https://instagram.com/bee.the.lotus',
-  base: 'Edmonton, AB',
-  hours: 'Monday to Friday 9 am to 5 pm, Saturday 9 am to 12 pm',
-  closed: 'Closed Sunday',
+  name: settings.name,
+  tagline: settings.tagline,
+  phone: settings.phone,
+  phoneHref: `tel:+1${settings.phone.replace(/\D/g, '')}`,
+  email: settings.email,
+  instagramHandle: settings.instagramHandle,
+  instagramUrl: settings.instagramUrl,
+  base: settings.base,
+  hours: settings.hours,
+  closed: settings.closed,
 };
 
 export const towns = [

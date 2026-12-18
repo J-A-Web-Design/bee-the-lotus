@@ -1,6 +1,7 @@
 // A plain summary of the site for AI tools, built from the same data as the pages
 import type { APIRoute } from 'astro';
 import { services } from '../data/services';
+import { fill } from '../data/content';
 import { business, towns } from '../data/site';
 
 export const GET: APIRoute = ({ site }) => {
@@ -16,7 +17,7 @@ export const GET: APIRoute = ({ site }) => {
     `- Areas served: ${towns.join(', ')}`,
     '',
     '## Services',
-    ...Object.values(services).map((service) => `${link(service.name, service.href)}: ${service.card}`),
+    ...Object.values(services).map((service) => `${link(service.name, service.href)}: ${fill(service.card)}`),
     '',
     '## More',
     link('All services', '/services/'),

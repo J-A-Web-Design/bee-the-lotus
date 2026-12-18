@@ -1,7 +1,8 @@
 ---
 import arrow from '../assets/figma/arrow.svg?url';
 import { otherServices, services } from '../data/services';
-import { PRICES, SIZES, VACUUM_FEE } from '../data/quote';
+import { PRICES, SIZES } from '../data/quote';
+import { fill, shared } from '../data/content';
 
 interface Props {
   heading: string;
@@ -55,6 +56,6 @@ const details: Record<string, { price: number; note: string[]; included: string[
       );
     })}
   </ul>
-  {prices && <p class="text-[13px]">Prices in CAD, before GST. A ${VACUUM_FEE} vacuum charge applies unless you supply one.</p>}
+  {prices && <p class="text-[13px]">{fill(shared.priceFootnote)}</p>}
   <slot />
 </section>

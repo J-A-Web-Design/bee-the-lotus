@@ -1,0 +1,19 @@
+{
+  "title": "Contact | BeeTheLotus",
+  "description": "Ask BeeTheLotus a question by phone, email or enquiry form. Open Monday to Friday and Saturday morning.",
+  "eyebrow": "Contact BeeTheLotus",
+  "heading": "Ask us a question",
+  "intro": "Ready to book? Get your price online. Otherwise send a note below.",
+  "formHeading": "Send an enquiry",
+  "messageLabel": "How can we help?",
+  "sendButton": "Send enquiry",
+  "infoHeading": "Contact information",
+  "location": "Based in Edmonton, Alberta",
+  "hoursLines": [
+    "Monday to Friday, 9 am to 5 pm",
+    "Saturday, 9 am to 12 pm"
+  ],
+  "questionsHeading": "Before your clean",
+  "successHeading": "Your message is sent",
+  "successText": "We have your enquiry. For anything urgent, call {phone}."
+}

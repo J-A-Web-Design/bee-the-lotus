@@ -1,0 +1,25 @@
+{
+  "stepsHeading": "How booking works",
+  "steps": [
+    {
+      "title": "Choose your clean",
+      "text": "Pick a service and home size. Your total updates as you add extras."
+    },
+    {
+      "title": "Pay online",
+      "text": "Check your quote and pay securely before booking."
+    },
+    {
+      "title": "Pick your time",
+      "text": "Choose the date and time that suit you."
+    }
+  ],
+  "closingHeading": "Ready for a clean home?",
+  "closingText": "Get your price online in a few taps, whether you want a one-time deep clean or regular upkeep.",
+  "meetHeading": "Meet the person behind BeeTheLotus",
+  "meetText": "",
+  "priceFootnote": "Prices in CAD, before GST. A {vacuumFee} vacuum charge applies unless you supply one.",
+  "addOnsFootnote": "Prices in CAD, before GST.",
+  "vacuumText": "We can bring a clean vacuum for {vacuumFee}, or you supply your own.",
+  "notIncluded": "Chandeliers, fragile items, biohazards, infestation, paint removal, mold and mildew, exterior windows, heavy items, hard-to-reach areas and balconies."
+}

@@ -12,7 +12,7 @@ pnpm build
 - Contact details, towns and links: `src/data/site.ts`
 - Service pages, task lists and add-on prices: `src/data/services.ts`
 - Quote prices and settings: `src/data/quote.ts`. Set `PUBLIC_STRIPE_LINK` and `PUBLIC_WEB3FORMS_KEY` in Netlify, and in `.env` locally (see `.env.example`). Use a Stripe test-mode link locally.
-- FAQ answers: `src/data/faqs.ts`
+- Page text, questions, prices and business details: edit them in /keystatic (saved as `src/content/*.json`, read through `src/data/content.ts`)
 - Colours and shared styles: `src/styles/global.css`
 - Contact form: Netlify Forms. Turn on form detection and email notifications in the Netlify dashboard.
 

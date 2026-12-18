@@ -4,6 +4,7 @@ import BeeDoodle from './BeeDoodle.astro';
 import fiveStars from '../assets/figma/stars-five.svg?url';
 import google from '../assets/google.svg?url';
 import { REVIEWS_URL } from '../data/site';
+import { fill, reviews as content } from '../data/content';
 
 interface Props {
   // Cream behind white cards. Without it, white behind cream cards.
@@ -11,17 +12,13 @@ interface Props {
 }
 
 const { cream = false } = Astro.props;
-const reviews = [
-  ['"Kendra & Mike have been cleaning our home for years."', 'Stacy W.'],
-  ['"They did a deep clean on our home and left our home sparkling!"', 'Shana T.'],
-  ['"The house is spotless and smells wonderful when we come home"', 'Darcy B.'],
-];
+const reviews = content.items.map(({ quote, name }) => [quote, name]);
 ---
 
 <section aria-labelledby="reviews-title" class:list={['section relative flex flex-col items-start gap-8', cream && 'bg-cream']}>
   <BeeDoodle class="top-1 right-2.5 w-[5.625rem] lg:top-6 lg:right-[5.625rem] lg:w-[11.25rem]" />
-  <h2 id="reviews-title" class="heading">What clients say</h2>
-  <p class="font-bold">4.6 stars from 10 Google reviews</p>
+  <h2 id="reviews-title" class="heading">{fill(content.heading)}</h2>
+  <p class="font-bold">{fill(content.summary)}</p>
   <ul class="grid w-full gap-5 lg:grid-cols-3">
     {reviews.map(([quote, name]) => (
       <li class:list={['card flex flex-col gap-4 rounded-2xl p-6', cream ? 'bg-white' : 'bg-cream']}>

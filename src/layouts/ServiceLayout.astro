@@ -9,6 +9,8 @@ import Cta from '../components/Cta.astro';
 import check from '../assets/figma/check.svg?url';
 import { addOns, rooms, services, type ServiceKey } from '../data/services';
 import { serviceFaqs } from '../data/faqs';
+import Rich from '../components/Rich.astro';
+import { fill, faqs as faqText, servicePages as page, shared } from '../data/content';
 
 interface Props {
   service: ServiceKey;
@@ -19,15 +21,15 @@ const service = services[Astro.props.service];
 const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
 ---
 
-<PageLayout title={service.title} description={service.description}>
+<PageLayout title={fill(service.title)} description={fill(service.description)}>
   {/* The photo leads on phones, as in the design */}
   <div class="photo-first">
-    <PageHero eyebrow={service.eyebrow} heading={service.heading} intro={service.intro} book />
+    <PageHero eyebrow={fill(service.eyebrow)} heading={fill(service.heading)} intro={fill(service.intro)} book />
     <PagePhoto label={service.photo} image={Astro.props.service} />
   </div>
 
   <section aria-labelledby="included-title" class="flex flex-col gap-5 bg-cream px-6 py-10 lg:px-20 lg:py-16">
-    <h2 id="included-title" class="heading">What is included</h2>
+    <h2 id="included-title" class="heading">{fill(page.includedHeading)}</h2>
     <p class:list={['text-lg', included.length > 1 && 'font-bold']}>{included.map((part, i, all) => (i % 3 === 0 ? part : i % 3 === 1 ? <a href={all[i + 1]} class="link">{part}</a> : null))}</p>
     <div class="grid gap-4 lg:grid-cols-3">
       {rooms.map((room, i) => (
@@ -35,7 +37,7 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
           <span class="flex size-11 items-center justify-center rounded-[0.625rem] bg-honey">
             <img src={room.icon} alt="" width="24" height="24" />
           </span>
-          <h3 class="font-display text-[1.375rem] leading-[1.15]">{room.name}</h3>
+          <h3 class="font-display text-[1.375rem] leading-[1.15]">{fill(room.name)}</h3>
           <ul class="flex flex-col gap-3">
             {service.tasks[i].map((task) => (
               <li class="flex items-start gap-2.5">
@@ -47,10 +49,8 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
         </article>
       ))}
     </div>
-    {'note' in service && <p class="text-sm">{service.note}</p>}
-    {Astro.props.service === 'standard' && <p>For more than upkeep, <a href="/deep-cleaning/" class="link">deep cleaning</a> adds baseboards and cabinet exteriors, and <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a> adds walls and vents. All three are part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
-    {Astro.props.service === 'deep' && <p>For an empty home, <a href="/move-out-cleaning/" class="link">move in and move out cleaning</a> adds walls and vents. It is all part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
-    {Astro.props.service === 'move' && <p>If you are staying put, <a href="/standard-cleaning/" class="link">standard cleaning</a> covers regular upkeep. It is all part of our <a href="/edmonton/" class="link">house cleaning in Edmonton</a>.</p>}
+    {service.note.trim() && <p class="text-sm">{fill(service.note)}</p>}
+    {service.crossLink.trim() && <p><Rich text={service.crossLink} /></p>}
     <Cta class="mt-2" />
   </section>
 
@@ -59,7 +59,7 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
   </BeforeAfter>
 
   <section aria-labelledby="addons-title" class="flex flex-col gap-5 bg-cream px-6 py-10 lg:px-20 lg:py-16">
-    <h2 id="addons-title" class="heading">Add-ons</h2>
+    <h2 id="addons-title" class="heading">{fill(page.addOnsHeading)}</h2>
     <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       {addOns.map((addOn) => (
         <li class="card flex flex-col items-start gap-2 rounded-[0.875rem] bg-white p-3.5 lg:p-5">
@@ -71,10 +71,10 @@ const included = service.included.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
         </li>
       ))}
     </ul>
-    <p class="text-sm">Prices in CAD, before GST.</p>
-    <p>Not sure what is covered? Check the questions below. For anything else, <a href="/contact/" class="link">send us your question</a>.</p>
+    <p class="text-sm">{fill(shared.addOnsFootnote)}</p>
+    <p><Rich text={page.questionsHelp} /></p>
   </section>
 
   <Steps />
-  <Faq heading="Common questions" items={serviceFaqs} />
+  <Faq heading={fill(faqText.serviceHeading)} items={serviceFaqs} />
 </PageLayout>

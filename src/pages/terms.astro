@@ -1,14 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { legal } from '../data/content';
 ---
 
-<LegalPage
-  name="Terms of service"
-  sections={[
-    ['Quotes and payment', 'Prices are in CAD. GST is added. Payment is made before you choose a date and time.'],
-    ['Cancellations and rescheduling', '[Her policy]'],
-    ['Refunds and re-cleans', '[Her policy]'],
-    ['Not included', 'Chandeliers, fragile items, biohazards, infestation, paint removal, mold and mildew, exterior windows, heavy items, hard-to-reach areas and balconies.'],
-    ['Damage and liability', '[Her policy and insurance details]'],
-  ]}
-/>
+<LegalPage name={legal.terms.heading} intro={legal.terms.intro} sections={legal.terms.sections} />

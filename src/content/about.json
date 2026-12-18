@@ -1,0 +1,25 @@
+{
+  "title": "About | BeeTheLotus",
+  "description": "About BeeTheLotus, house cleaning in Edmonton with prices and task lists you can see before you book.",
+  "eyebrow": "About BeeTheLotus",
+  "intro": "",
+  "whoHeading": "Who we clean for",
+  "whoText": "BeeTheLotus tailors cleaning to your home. We clean for homeowners, families, tenants, landlords and busy professionals.",
+  "whoLinks": "Take a look at [our house cleaning services](/services/) and [the areas we clean](/areas/).",
+  "whyHeading": "Why book BeeTheLotus",
+  "reasons": [
+    {
+      "title": "You see the price first",
+      "text": "Choose your service and home size online and see your total."
+    },
+    {
+      "title": "You know what gets done",
+      "text": "Every package has a room by room task list."
+    },
+    {
+      "title": "Vacuum your way",
+      "text": "We can bring a clean vacuum for {vacuumFee}, or you supply your own."
+    }
+  ],
+  "whyFooter": "Have something to ask first? [Send us a message](/contact/)."
+}

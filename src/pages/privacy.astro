@@ -1,15 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
-import { business } from '../data/site';
+import { legal } from '../data/content';
 ---
 
-<LegalPage
-  name="Privacy policy"
-  sections={[
-    ['What we collect', 'Name, phone, email, street address and access notes entered when you book or send an enquiry.'],
-    ['Why we collect it', 'To quote, schedule and carry out your cleaning, and to reply to you.'],
-    ['Who handles it', '[Payment provider, booking and form services, hosting]'],
-    ['How long we keep it', '[Retention period]'],
-    ['Your choices', `Email ${business.email} to see, correct or delete your information.`],
-  ]}
-/>
+<LegalPage name={legal.privacy.heading} intro={legal.privacy.intro} sections={legal.privacy.sections} />

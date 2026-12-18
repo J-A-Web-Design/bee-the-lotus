@@ -5,17 +5,18 @@ import ServiceCards from '../components/ServiceCards.astro';
 import Steps from '../components/Steps.astro';
 import PagePhoto from '../components/PagePhoto.astro';
 import Cta from '../components/Cta.astro';
+import { fill, servicesPage as page } from '../data/content';
 ---
 
 <PageLayout
-  title="House Cleaning Services | BeeTheLotus"
-  description="Six house cleaning services, including standard, deep and move in/out. See your total online before you pay."
+  title={fill(page.title)}
+  description={fill(page.description)}
 >
   <div class="photo-first">
-  <PageHero eyebrow="House cleaning services" heading="Pick the clean your home needs" intro="BeeTheLotus offers six cleaning services in Edmonton. You see your total online before you pay." book />
+  <PageHero eyebrow={fill(page.eyebrow)} heading={fill(page.heading)} intro={fill(page.intro)} book />
   <PagePhoto label="Photo of Kendra and Mike at work" image="services" />
   </div>
-  <ServiceCards heading="Our cleaning services" class="bg-cream" all>
+  <ServiceCards heading={fill(page.cardsHeading)} class="bg-cream" all>
     <Cta />
   </ServiceCards>
   <Steps />
